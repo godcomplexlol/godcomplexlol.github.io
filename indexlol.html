@@ -1,0 +1,1557 @@
+<!doctype html>
+<html lang="en" class="lock">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>TCE — The Truth Doesn't Stay Buried.</title>
+<meta name="description" content="An independent editorial record of The Convergence of Excellence: six accounts, forty-eight items, and the ages that were treated as a detail. Allegations, not findings of fact.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23080706'/%3E%3Crect x='10' y='10' width='44' height='44' fill='none' stroke='%23a32626' stroke-width='2'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='28' fill='%23ece7dc' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E">
+<script>
+(function(){var d=document.documentElement;d.classList.add('js');try{if(sessionStorage.getItem('tce_seen')&&location.search.indexOf('intro')<0){d.classList.add('seen');d.classList.remove('lock')}}catch(e){}})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@300;400;500&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#080706;
+  --bg2:#0c0b09;
+  --surface:#0f0e0c;
+  --paper:#ece7dc;
+  --paper-dim:#c9c3b7;
+  --muted:#8a8478;
+  --muted2:#625d55;
+  --line:rgba(236,231,220,.13);
+  --line-soft:rgba(236,231,220,.07);
+  --red:#8e1f1f;
+  --red-bright:#b34040;
+  --red-deep:#5c1414;
+  --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --sans:"Inter Tight",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+  --pad:clamp(20px,5vw,72px);
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html.lock,html.lock body{overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--paper);font-family:var(--sans);font-weight:300;font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:#7c1c1c;color:#f6f1e7}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+:focus-visible{outline:1px solid var(--red-bright);outline-offset:4px}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#080706}
+::-webkit-scrollbar-thumb{background:#26231f;border:3px solid #080706}
+::-webkit-scrollbar-thumb:hover{background:#3a352f}
+.skip-link{position:fixed;left:16px;top:-60px;z-index:400;background:var(--paper);color:#080706;padding:10px 14px;font:500 10px var(--mono);letter-spacing:.14em;transition:top .2s}
+.skip-link:focus{top:16px}
+.grain{position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.055;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.9'/%3E%3C/svg%3E");mix-blend-mode:overlay}
+.progress{position:fixed;left:0;top:0;height:1px;width:0;background:var(--red-bright);z-index:120;box-shadow:0 0 12px rgba(179,64,64,.5)}
+/* ---------- nav ---------- */
+.nav{position:fixed;top:0;left:0;right:0;height:74px;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 var(--pad);border-bottom:1px solid transparent;background:linear-gradient(to bottom,rgba(8,7,6,.72),rgba(8,7,6,0));transition:height .4s var(--ease),background .4s,border-color .4s}
+.nav.scrolled{height:60px;background:rgba(8,7,6,.94);border-bottom-color:var(--line);backdrop-filter:blur(14px) saturate(120%)}
+.brand{display:flex;align-items:center;gap:12px;font-family:var(--serif);font-size:21px;letter-spacing:.02em;line-height:1}
+.brand .mark{width:7px;height:7px;background:var(--red);display:inline-block;box-shadow:0 0 14px rgba(142,31,31,.55)}
+.brand small{font:400 8px var(--mono);letter-spacing:.26em;color:var(--muted);margin-left:2px;transform:translateY(-1px)}
+.navlinks{display:flex;align-items:center;gap:30px}
+.navlinks a{position:relative;font:400 9.5px var(--mono);letter-spacing:.19em;color:var(--muted);padding:6px 0;transition:color .3s}
+.navlinks a::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:var(--red-bright);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+.navlinks a:hover,.navlinks a.active{color:var(--paper)}
+.navlinks a:hover::after,.navlinks a.active::after{transform:scaleX(1)}
+.navcase{font:400 8.5px var(--mono);letter-spacing:.22em;color:var(--muted2);white-space:nowrap}
+.menubtn{display:none;background:none;border:1px solid var(--line);padding:8px 10px;font:400 9px var(--mono);letter-spacing:.18em;color:var(--paper-dim);cursor:pointer}
+.mobilemenu{position:fixed;inset:0;z-index:99;background:#060504;display:flex;flex-direction:column;justify-content:center;padding:80px var(--pad) 48px;opacity:0;pointer-events:none;transition:opacity .4s}
+.mobilemenu.open{opacity:1;pointer-events:auto}
+.mobilemenu a{font:400 clamp(2.4rem,10vw,4rem)/1.2 var(--serif);letter-spacing:-.02em;border-bottom:1px solid var(--line);padding:14px 0;display:flex;justify-content:space-between;align-items:baseline}
+.mobilemenu a span{font:400 9px var(--mono);letter-spacing:.2em;color:var(--muted)}
+.mobilemenu .mmfoot{margin-top:40px;font:400 9px var(--mono);letter-spacing:.2em;color:var(--muted)}
+/* ---------- shared ---------- */
+.wrap{max-width:1280px;margin:0 auto}
+.mono{font-family:var(--mono)}
+.eyebrow{display:flex;align-items:center;gap:12px;font:400 9.5px var(--mono);letter-spacing:.24em;color:var(--muted);text-transform:uppercase}
+.eyebrow::before{content:"";width:22px;height:1px;background:var(--red);display:inline-block}
+.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:28px;padding:16px 20px;border:1px solid rgba(236,231,220,.42);background:transparent;font:400 9.5px var(--mono);letter-spacing:.19em;color:var(--paper);cursor:pointer;transition:background .35s,color .35s,border-color .35s}
+.btn i{font-style:normal;font-size:13px;transition:transform .35s var(--ease)}
+.btn:hover{background:var(--paper);color:#080706;border-color:var(--paper)}
+.btn:hover i{transform:translateX(4px)}
+.btn.ghost{border-color:var(--line);color:var(--paper-dim)}
+.btn.ghost:hover{background:transparent;border-color:var(--red-bright);color:var(--paper)}
+.linkline{display:inline-flex;align-items:center;gap:10px;font:400 9.5px var(--mono);letter-spacing:.18em;color:var(--paper-dim);padding-bottom:6px;border-bottom:1px solid var(--line);transition:color .3s,border-color .3s}
+.linkline:hover{color:var(--paper);border-color:var(--red-bright)}
+.rule{height:1px;background:var(--line);width:100%}
+.tag{display:inline-flex;align-items:center;gap:7px;padding:5px 8px;border:1px solid var(--line);font:500 8.5px var(--mono);letter-spacing:.16em;line-height:1;color:var(--muted);white-space:nowrap}
+.tag::before{content:"";width:4px;height:4px;background:currentColor;display:inline-block}
+.tag.doc{color:#c9c3b6;border-color:rgba(236,231,220,.32)}
+.tag.alg{color:#d8a7a7;border-color:rgba(179,64,64,.42);background:rgba(142,31,31,.08)}
+.tag.unv{color:#8f897d;border-style:dashed}
+[data-reveal]{opacity:0;transform:translateY(26px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+[data-reveal].in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  [data-reveal]{opacity:1;transform:none}
+}
+/* ---------- intro ---------- */
+#intro{position:fixed;inset:0;z-index:1000;background:#050403;overflow:hidden;opacity:1;transition:opacity 1.1s ease}
+#intro.hide{opacity:0;pointer-events:none}
+html.seen #intro{display:none}
+html.seen.lock{overflow:auto}
+#introCanvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.intro-top{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;justify-content:space-between;gap:20px;padding:24px clamp(20px,4vw,40px);font:400 8px var(--mono);letter-spacing:.26em;color:#615c53}
+.intro-top b{font-weight:400;color:#8d867a}
+.intro-center{position:absolute;left:0;right:0;bottom:11vh;z-index:3;text-align:center;padding:0 24px;opacity:0;transform:translateY(14px);transition:opacity 1.2s ease,transform 1.2s var(--ease)}
+.intro-center.on{opacity:1;transform:none}
+.intro-center.off{opacity:0;transform:translateY(-8px);transition-duration:.7s}
+.intro-kicker{font:400 8.5px var(--mono);letter-spacing:.3em;color:#7b756a}
+.intro-names{margin:14px 0 0;font:400 clamp(2rem,4.6vw,3.9rem)/1 var(--serif);letter-spacing:.01em;color:#ede8dd}
+.intro-names i{font-style:normal;color:var(--red-bright);margin:0 .18em;font-size:.7em;vertical-align:.06em}
+.intro-title{margin:26px 0 0;font:400 clamp(2.3rem,6.4vw,6rem)/.94 var(--serif);letter-spacing:-.025em;color:#f2ede3}
+.intro-title small{display:block;font:400 8px var(--mono);letter-spacing:.3em;color:#6d685e;margin-top:18px}
+.intro-rule{width:46px;height:1px;background:var(--red);margin:26px auto 0;opacity:.8}
+.intro-skip{position:absolute;right:clamp(18px,3vw,30px);bottom:22px;z-index:4;background:none;border:0;padding:10px;font:400 8.5px var(--mono);letter-spacing:.2em;color:#6b665d;cursor:pointer;transition:color .3s}
+.intro-skip:hover{color:#ece7dc}
+.intro-skip span{margin-left:8px;color:var(--red-bright)}
+.intro-bar{position:absolute;left:0;bottom:0;height:1px;width:100%;background:rgba(236,231,220,.06);z-index:3}
+.intro-bar i{display:block;height:100%;width:0;background:var(--red-bright);opacity:.7}
+.intro[data-step="credit"] .intro-top{opacity:0;transition:opacity .8s}
+@media (max-height:560px){.intro-center{bottom:7vh}.intro-title small{display:none}}
+@media (max-width:700px){
+  .navlinks,.navcase{display:none}
+  .menubtn{display:block}
+  .brand small{display:none}
+  .intro-top span:nth-child(2){display:none}
+  .intro-center{bottom:9vh}
+}
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:110px var(--pad) 26px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 80% 55% at 50% 0%,rgba(142,31,31,.07),transparent 70%);pointer-events:none}
+.hero-inner{position:relative;width:100%;max-width:1440px;margin:0 auto;display:flex;flex-direction:column;justify-content:space-between;flex:1;gap:34px}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+.hero-stamp{font:400 8px/1.9 var(--mono);letter-spacing:.18em;color:var(--muted2);text-align:right;margin:0}
+.hero-rail{position:absolute;right:14px;top:50%;transform:translateY(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:14px;font:400 7.5px var(--mono);letter-spacing:.26em;color:var(--muted2);writing-mode:vertical-rl}
+.hero-rail i{width:1px;height:52px;background:var(--line);display:block}
+.hero-title{margin:2vh 0 0;font:400 clamp(3.5rem,10.9vw,10.8rem)/.86 var(--serif);letter-spacing:-.038em;color:var(--paper)}
+.hero-title>span{display:block}
+.hero-title em{font-style:italic;color:#dcd6c9}
+.hero-title .l2{padding-left:5.5%}
+.hero-title .l3{padding-left:11%}
+.hero-title>span{opacity:1}
+.js .hero-title>span{opacity:0;transform:translateY(34px)}
+.js.site-ready .hero-title>span{animation:rise 1.1s var(--ease) forwards}
+.js.site-ready .hero-title .l1{animation-delay:.12s}
+.js.site-ready .hero-title .l2{animation-delay:.24s}
+.js.site-ready .hero-title .l3{animation-delay:.36s}
+@keyframes rise{to{opacity:1;transform:none}}
+.redact{position:relative;display:inline-block;background:var(--red-deep);color:#f4efe4;padding:0 .07em .02em;box-decoration-break:clone;-webkit-box-decoration-break:clone;transition:background .45s var(--ease),color .45s}
+.redact:hover{background:transparent;color:var(--red-bright);box-shadow:inset 0 -1px 0 var(--red)}
+.hero-foot{display:grid;grid-template-columns:1.35fr .85fr;gap:48px;align-items:end;border-top:1px solid var(--line);padding-top:26px;margin-top:8px}
+.hero-sub{max-width:47ch;margin:0;font-size:15px;line-height:1.75;color:#b4aea2}
+.hero-sub em{font-family:var(--serif);font-size:1.12em;color:var(--paper-dim);font-style:italic}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.hero-stats{display:flex;gap:clamp(20px,3.4vw,46px);justify-content:flex-end;align-items:flex-end}
+.stat b{display:block;font:400 clamp(26px,3vw,38px)/1 var(--serif);color:var(--paper);letter-spacing:-.02em}
+.stat span{display:block;margin-top:8px;font:400 7.5px/1.7 var(--mono);letter-spacing:.18em;color:var(--muted2)}
+.hero-bottom{display:flex;justify-content:space-between;gap:20px;border-top:1px solid var(--line-soft);padding-top:14px;font-size:7.5px;letter-spacing:.18em;color:var(--muted2)}
+/* ---------- ticker ---------- */
+.ticker{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#0a0908}
+.ticker-track{display:flex;width:max-content;animation:tick 70s linear infinite}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker span{position:relative;white-space:nowrap;font:400 8px var(--mono);letter-spacing:.26em;color:#6c665c;padding:15px 0 15px 30px}
+.ticker span::after{content:"";position:absolute;right:-3px;top:50%;width:3px;height:3px;background:var(--red);transform:translateY(-50%)}
+@keyframes tick{to{transform:translateX(-50%)}}
+/* ---------- section shell ---------- */
+.sec{position:relative;padding:clamp(76px,9.5vw,140px) var(--pad);border-top:1px solid var(--line)}
+.sec-head{display:grid;grid-template-columns:1fr auto;gap:32px;align-items:start;margin-bottom:clamp(44px,6vw,82px)}
+.sec-num{margin:0 0 20px;font:400 8.5px var(--mono);letter-spacing:.26em;color:var(--red-bright)}
+.sec-title{margin:0;font:400 clamp(2.5rem,5.4vw,5rem)/.97 var(--serif);letter-spacing:-.028em;color:var(--paper)}
+.sec-title em{font-style:italic;color:#c7c1b4}
+.sec-aside{display:flex;gap:clamp(18px,3vw,42px);text-align:right;padding-top:4px}
+.sec-aside p{margin:0;font:400 7.5px/1.9 var(--mono);letter-spacing:.18em;color:var(--muted2);white-space:pre}
+/* ---------- investigation ---------- */
+.invest{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(36px,5vw,80px)}
+.toc{position:sticky;top:96px;align-self:start}
+.toc-h{margin:0 0 14px;font:400 8px var(--mono);letter-spacing:.26em;color:var(--muted2)}
+.toc-link{display:block;padding:11px 0;border-top:1px solid var(--line);font:400 8.5px var(--mono);letter-spacing:.16em;color:var(--muted);transition:color .3s,padding-left .3s}
+.toc-link:hover{color:var(--paper);padding-left:4px}
+.toc-note{margin:24px 0 0;font:400 9px/1.8 var(--mono);letter-spacing:.02em;color:var(--muted2)}
+.article{max-width:790px}
+.lede{margin:0 0 38px;font:400 clamp(1.5rem,2.5vw,2.05rem)/1.4 var(--serif);letter-spacing:-.01em;color:#ded8cc}
+.lede::first-letter{float:left;font:400 4.1em/.78 var(--serif);color:var(--red-bright);padding:.06em .12em 0 0}
+.disclaimer{border:1px solid rgba(179,64,64,.26);background:linear-gradient(180deg,rgba(92,20,20,.14),rgba(12,11,9,.2));padding:24px 26px;margin:0 0 34px}
+.disclaimer h4{margin:0 0 12px;font:500 8.5px var(--mono);letter-spacing:.22em;color:#d3a3a3}
+.disclaimer p{margin:0 0 12px;font-size:13px;line-height:1.8;color:#b7b1a5}
+.disclaimer p:last-child{margin:0}
+.disclaimer strong{color:var(--paper);font-weight:500}
+.legend{border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 0 44px}
+.legend-row{display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:start;padding:13px 0;border-bottom:1px solid var(--line-soft)}
+.legend-row:last-child{border:0}
+.legend-row p{margin:0;font-size:12px;line-height:1.7;color:var(--muted)}
+.sub{padding:clamp(38px,5vw,56px) 0;border-top:1px solid var(--line)}
+.sub:first-of-type{border-top:0;padding-top:0}
+.sub-kicker{margin:0 0 16px;font:400 8px var(--mono);letter-spacing:.26em;color:var(--red-bright)}
+.sub h3{margin:0 0 24px;font:400 clamp(1.7rem,3vw,2.5rem)/1.08 var(--serif);letter-spacing:-.02em;color:var(--paper);max-width:24ch}
+.sub p{margin:0 0 19px;font-size:14.5px;line-height:1.85;color:#aea89c}
+.sub p strong{color:var(--paper);font-weight:500}
+.sub p em{color:#cfc9bd}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin:32px 0 4px}
+.facts>div{background:var(--bg);padding:18px 16px}
+.facts span{display:block;font:400 7px var(--mono);letter-spacing:.16em;color:var(--muted2);margin-bottom:10px;line-height:1.5}
+.facts b{font:400 28px/1 var(--serif);color:var(--paper)}
+.pull{margin:38px 0;padding:4px 0 4px 26px;border-left:1px solid var(--red);font:400 clamp(1.35rem,2.4vw,1.85rem)/1.38 var(--serif);color:#e2dcd0}
+.pull cite{display:block;margin-top:14px;font:400 7.5px var(--mono);letter-spacing:.2em;color:var(--muted2);font-style:normal}
+.alg{display:grid;grid-template-columns:58px 1fr;gap:18px;border-top:1px solid var(--line);padding:26px 0}
+.alg .n{font:400 24px/1 var(--serif);color:#7d1b1b}
+.alg-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+.alg h4{margin:0 0 8px;font:400 1.35rem/1.25 var(--serif);color:var(--paper)}
+.alg p{margin:0 0 10px;font-size:13.5px;line-height:1.8;color:#a9a397}
+.alg .basis{margin:12px 0 0;font:400 7.5px/1.7 var(--mono);letter-spacing:.08em;color:var(--muted2)}
+.reply{margin-top:30px;padding:24px 26px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(236,231,220,.025),transparent)}
+.reply .sub-kicker{margin-bottom:10px}
+.reply p:last-child,.resources p:last-child{margin:0}
+.resources{margin-top:26px;padding-top:26px;border-top:1px solid var(--line)}
+.resources a{color:var(--paper-dim);border-bottom:1px solid rgba(236,231,220,.25)}
+.resources a:hover{color:var(--paper);border-color:var(--red-bright)}
+/* ---------- evidence ---------- */
+.ev-intro{display:grid;grid-template-columns:1.2fr .9fr;gap:clamp(28px,5vw,70px);padding-bottom:40px;margin-bottom:34px;border-bottom:1px solid var(--line)}
+.ev-intro p{margin:0;font-size:14px;line-height:1.8;color:#b0aa9e}
+.ev-note{font:400 10.5px/1.9 var(--mono);letter-spacing:.01em;color:var(--muted2)!important}
+.ev-note .mono{color:#cfc9bd}
+.groups{display:grid;grid-template-columns:repeat(6,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:0 0 26px}
+.group{padding:18px 14px 16px;border-left:1px solid var(--line)}
+.group:first-child{border-left:0}
+.g-id{display:block;font:400 20px/1 var(--serif);color:var(--red-bright)}
+.group b{display:block;margin-top:10px;font:400 9px/1.6 var(--mono);letter-spacing:.08em;color:var(--paper-dim);font-weight:400}
+.g-meta{display:block;margin-top:8px;font:400 7px var(--mono);letter-spacing:.16em;color:var(--muted2)}
+.v5note{display:flex;gap:18px;align-items:flex-start;padding:18px 20px;border:1px dashed rgba(236,231,220,.16);margin:0 0 34px}
+.v5note p{margin:0;font-size:12px;line-height:1.8;color:var(--muted)}
+.v5note em{color:#c4beb2;font-family:var(--serif);font-size:1.1em}
+.evbar{position:sticky;top:59px;z-index:40;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;padding:13px 0;background:rgba(8,7,6,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);margin-bottom:24px}
+.filters{display:flex;gap:5px;flex-wrap:wrap}
+.chip{padding:8px 12px;border:1px solid var(--line);background:transparent;font:400 8.5px var(--mono);letter-spacing:.13em;color:var(--muted);cursor:pointer;transition:all .25s}
+.chip span{color:var(--muted);margin-left:5px;font-size:7.5px}
+.chip:hover{border-color:rgba(236,231,220,.3);color:var(--paper)}
+.chip.on{background:var(--paper);border-color:var(--paper);color:#080706}
+.chip.on span{color:#5a554c}
+.evcount{margin:0;font:400 8px var(--mono);letter-spacing:.16em;color:var(--muted)}
+.evgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{display:block;width:100%;text-align:left;background:#0b0a09;border:1px solid var(--line);padding:0;cursor:pointer;transition:border-color .35s,transform .35s var(--ease),background .35s;font-family:inherit;color:inherit;opacity:0;transform:translateY(14px);animation:cardin .6s var(--ease) forwards}
+@keyframes cardin{to{opacity:1;transform:none}}
+.card:hover{border-color:rgba(179,64,64,.55);transform:translateY(-3px);background:#0d0c0a}
+.card-media{position:relative;aspect-ratio:3/2;overflow:hidden;background:repeating-linear-gradient(135deg,transparent 0 11px,rgba(236,231,220,.028) 11px 12px),#0a0908}
+.card-media::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 28% 18%,rgba(236,231,220,.055),transparent 62%);pointer-events:none}
+.ph-tag{position:absolute;left:10px;top:10px;z-index:2;font:400 6.5px var(--mono);letter-spacing:.2em;color:var(--muted2);padding:3px 5px;border:1px solid var(--line)}
+.ph-num{position:absolute;left:50%;top:43%;transform:translate(-50%,-50%);font:400 clamp(42px,5vw,64px)/1 var(--serif);color:rgba(236,231,220,.10);letter-spacing:-.02em}
+.ph-file{position:absolute;left:10px;bottom:9px;right:10px;font:400 6.5px var(--mono);letter-spacing:.06em;color:#5d584f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ph-dot{position:absolute;right:10px;top:12px;width:4px;height:4px;background:var(--red);opacity:.7}
+.card-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:3;opacity:0;transition:opacity .5s}
+.card-media.hasimg img{opacity:1}
+.card-media.hasimg .ph-num,.card-media.hasimg .ph-tag{opacity:0}
+.card-body{padding:12px 13px 13px}
+.card-row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.card-id{font:400 7.5px var(--mono);letter-spacing:.16em;color:var(--red-bright)}
+.card-row .tag{padding:3px 5px;font-size:6.5px;letter-spacing:.12em}
+.card-title{margin:9px 0 8px;font:400 13px/1.35 var(--serif);letter-spacing:.01em;color:var(--paper-dim)}
+.card-meta{display:flex;justify-content:space-between;gap:10px;font:400 6.5px var(--mono);letter-spacing:.12em;color:var(--muted2)}
+.evfoot{display:flex;justify-content:space-between;gap:32px;align-items:flex-start;margin-top:40px;padding-top:20px;border-top:1px solid var(--line)}
+.evfoot p{margin:0;font-size:11px;line-height:1.8;color:var(--muted2);max-width:62ch}
+.evfoot strong{color:var(--paper-dim);font-weight:500}
+.evfoot .mono{margin:0;white-space:nowrap;font-size:7.5px;letter-spacing:.18em;color:var(--muted2)}
+/* ---------- timeline ---------- */
+.tl-intro{max-width:62ch;margin:-20px 0 48px;font:400 10.5px/1.9 var(--mono);color:var(--muted2)}
+.tl-intro .mono{color:var(--paper-dim)}
+.timeline{position:relative;padding-left:26px}
+.timeline::before{content:"";position:absolute;left:0;top:6px;bottom:0;width:1px;background:var(--line)}
+.titem{position:relative;display:grid;grid-template-columns:190px 1fr;gap:clamp(20px,4vw,54px);padding:0 0 clamp(38px,5vw,56px)}
+.titem::before{content:"";position:absolute;left:-30px;top:5px;width:9px;height:9px;border:1px solid var(--red-bright);background:var(--bg);border-radius:50%;box-shadow:0 0 0 4px var(--bg)}
+.titem:last-child{padding-bottom:0}
+.tmeta{display:flex;flex-direction:column;gap:10px;padding-top:2px}
+.tnum{font:400 24px/1 var(--serif);color:var(--red-bright)}
+.tdate{font:400 7.5px var(--mono);letter-spacing:.2em;color:var(--muted)}
+.tstate{font:400 6.5px var(--mono);letter-spacing:.16em;color:var(--muted2)}
+.tbody h4{margin:0 0 10px;font:400 1.6rem/1.1 var(--serif);color:var(--paper);letter-spacing:-.01em}
+.tbody p{margin:0 0 14px;font-size:13.5px;line-height:1.8;color:#a8a296;max-width:58ch}
+.trefs{display:flex;flex-wrap:wrap;gap:4px}
+.ref{font:400 6.5px var(--mono);letter-spacing:.08em;color:var(--muted2);border:1px solid var(--line);padding:3px 5px}
+/* ---------- credits ---------- */
+.credit-hero{padding:10px 0 clamp(40px,6vw,64px);border-bottom:1px solid var(--line)}
+.credit-kicker{margin:0 0 18px;font:400 9px var(--mono);letter-spacing:.3em;color:var(--muted)}
+.credit-names{margin:0;font:400 clamp(2.6rem,7.8vw,7.4rem)/.98 var(--serif);letter-spacing:-.025em;color:var(--paper)}
+.credit-names i{font-style:normal;color:var(--red-bright);font-size:.55em;margin:0 .16em;vertical-align:.12em}
+.credit-title{margin:clamp(36px,5vw,58px) 0 0;font:400 clamp(2rem,5.4vw,4.6rem)/.95 var(--serif);letter-spacing:-.02em;color:#b3ada1}
+.credit-sub{margin:20px 0 0;font:400 8px var(--mono);letter-spacing:.3em;color:var(--muted2)}
+.credit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border-bottom:1px solid var(--line);margin:0}
+.credit-grid>div{background:var(--bg);padding:18px 16px 20px}
+.credit-grid dt{margin:0 0 8px;font:400 7px var(--mono);letter-spacing:.18em;color:var(--muted2)}
+.credit-grid dd{margin:0;font-size:11.5px;line-height:1.6;color:#b3ada1}
+.credit-end{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;padding:40px 0 10px}
+.credit-end>p{margin:0;max-width:52ch;font:400 1.25rem/1.55 var(--serif);color:#b9b3a7}
+.credit-actions{display:flex;flex-direction:column;gap:14px;align-items:flex-end;flex-shrink:0}
+.linkline span{color:var(--red-bright)}
+/* ---------- footer ---------- */
+.footer{border-top:1px solid var(--line);padding:clamp(48px,6vw,72px) var(--pad) 0;background:#070605}
+.foot-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:clamp(24px,4vw,56px);padding-bottom:40px;border-bottom:1px solid var(--line)}
+.foot-k{margin:0 0 12px;font:400 7px var(--mono);letter-spacing:.22em;color:var(--red-bright)}
+.foot-col p{margin:0;font-size:10.5px;line-height:1.85;color:#777168}
+.foot-col a{color:#a9a397;border-bottom:1px solid var(--line)}
+.foot-bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:18px 0 0;font-size:6.5px;letter-spacing:.18em;color:var(--muted2)}
+.foot-mark{font:400 clamp(5rem,19vw,16rem)/.8 var(--serif);letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1px rgba(236,231,220,.10);text-align:center;padding:18px 0 0;user-select:none;overflow:hidden}
+/* ---------- responsive ---------- */
+@media (max-width:1000px){
+  .invest{grid-template-columns:1fr}
+  .toc{display:none}
+  .evgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .groups{grid-template-columns:repeat(3,1fr)}
+  .group:nth-child(4){border-left:0}
+  .credit-grid{grid-template-columns:repeat(2,1fr)}
+  .hero-rail{display:none}
+}
+@media (max-width:760px){
+  .hero{padding-top:96px;justify-content:flex-start;gap:26px;min-height:auto;padding-bottom:20px}
+  .hero-inner{gap:26px}
+  .hero-title{font-size:clamp(3.1rem,15.2vw,5.6rem);margin-top:2vh}
+  .hero-title .l2,.hero-title .l3{padding-left:0}
+  .hero-top{flex-direction:column;gap:12px}
+  .hero-stamp{text-align:left}
+  .hero-foot{grid-template-columns:1fr;gap:28px;padding-top:20px}
+  .hero-stats{justify-content:space-between;gap:12px}
+  .hero-sub{font-size:14px}
+  .hero-ctas .btn{flex:1;min-width:100%;gap:12px}
+  .hero-bottom{flex-wrap:wrap;gap:8px;margin-top:10px}
+  .hero-bottom span:nth-child(2){display:none}
+  .sec-head{grid-template-columns:1fr;gap:20px}
+  .sec-aside{display:none}
+  .sec{padding-top:64px;padding-bottom:64px}
+  .sec-title{font-size:clamp(2.2rem,9.2vw,3.2rem)}
+  .lede{font-size:1.38rem}
+  .facts{grid-template-columns:repeat(2,1fr)}
+  .ev-intro{grid-template-columns:1fr;gap:16px}
+  .groups{grid-template-columns:repeat(2,1fr)}
+  .group:nth-child(3),.group:nth-child(5){border-left:0}
+  .group:nth-child(4){border-left:1px solid var(--line)}
+  .evgrid{grid-template-columns:1fr;gap:12px}
+  .evbar{top:59px;gap:10px}
+  .filters{gap:4px}
+  .chip{padding:7px 8px;font-size:7px}
+  .evcount{display:block;width:100%;order:3}
+  .v5note{flex-direction:column;gap:10px}
+  .evfoot{flex-direction:column;gap:12px}
+  .titem{grid-template-columns:1fr;gap:12px}
+  .titem::before{left:-30px}
+  .tmeta{flex-direction:row;align-items:baseline;gap:12px}
+  .tnum{font-size:19px}
+  .credit-names{font-size:clamp(2.4rem,11vw,4rem)}
+  .credit-grid{grid-template-columns:1fr}
+  .credit-end{flex-direction:column;align-items:flex-start;gap:24px}
+  .credit-actions{align-items:flex-start}
+  .foot-grid{grid-template-columns:1fr;gap:24px}
+  .foot-bottom{flex-direction:column;gap:6px}
+  .alg{grid-template-columns:38px 1fr;gap:12px}
+  .alg-top{flex-direction:column;gap:8px}
+  .alg .n{font-size:20px}
+  .pull{padding-left:18px}
+}
+@media (max-width:420px){
+  .hero-title{font-size:3rem}
+  .sec-title{font-size:2.15rem}
+}
+
+body.vwlock,body.menuopen{overflow:hidden}
+.card[hidden]{display:none}
+.intro-title{opacity:0;transform:translateY(14px);transition:opacity 1.2s var(--ease),transform 1.2s var(--ease)}
+.intro-center.show-title .intro-title{opacity:1;transform:none}
+.intro-center .intro-rule{opacity:0;transition:opacity 1.2s .25s}
+.intro-center.show-title .intro-rule{opacity:.8}
+
+/* evidence responsive + placeholder content */
+.ph-await{position:absolute;left:50%;top:58%;transform:translate(-50%,-50%);font:400 6.5px var(--mono);letter-spacing:.24em;color:#6f6a61;white-space:nowrap}
+@media (max-width:1100px){.evgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.evgrid{grid-template-columns:1fr}}
+
+/* clickable evidence refs */
+.ref{cursor:pointer;transition:color .25s,border-color .25s,background .25s}
+.ref:hover,.ref:focus-visible{color:var(--paper);border-color:rgba(179,64,64,.65);background:rgba(142,31,31,.10);outline:none}
+
+/* ---------- viewer ---------- */
+.viewer{position:fixed;inset:0;z-index:300;background:#050403;display:grid;grid-template-rows:auto minmax(0,1fr);opacity:0;visibility:hidden;transition:opacity .35s ease,visibility .35s}
+.viewer.open{opacity:1;visibility:visible}
+.viewer-top{display:flex;align-items:center;gap:18px;padding:14px clamp(16px,3vw,26px);border-bottom:1px solid var(--line);background:#070605}
+.vw-id{font:400 9px var(--mono);letter-spacing:.2em;color:var(--red-bright)}
+.vw-group{font:400 9px var(--mono);letter-spacing:.18em;color:var(--muted)}
+.vw-status{margin-left:2px}
+.vw-close{margin-left:auto;background:none;border:1px solid var(--line);padding:9px 12px;font:400 8px var(--mono);letter-spacing:.18em;color:var(--paper-dim);cursor:pointer;transition:all .3s}
+.vw-close:hover{background:var(--paper);color:#080706;border-color:var(--paper)}
+.viewer-main{display:grid;grid-template-columns:minmax(0,1fr) 360px;min-height:0}
+.viewer-stage{position:relative;display:grid;place-items:center;padding:clamp(14px,3vw,30px);min-height:0;background:#070605;overflow:hidden}
+.vw-ph{position:absolute;inset:clamp(14px,3vw,30px);border:1px solid var(--line);background:repeating-linear-gradient(135deg,transparent 0 13px,rgba(236,231,220,.022) 13px 14px),#080706;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;gap:12px}
+.vw-ph-tag{font:400 7px var(--mono);letter-spacing:.26em;color:var(--muted2);border:1px solid var(--line);padding:5px 8px}
+.vw-ph-num{font:400 clamp(58px,9vw,110px)/1 var(--serif);color:rgba(236,231,220,.10);letter-spacing:-.03em}
+.vw-ph-file{font:400 9px var(--mono);letter-spacing:.06em;color:#8f897d}
+.vw-ph p{max-width:30ch;margin:0;font-size:11px;line-height:1.8;color:var(--muted2)}
+#vwImg{max-width:100%;max-height:calc(100svh - 150px);object-fit:contain;display:none;position:relative;z-index:2;box-shadow:0 24px 80px rgba(0,0,0,.6)}
+.viewer-stage.hasimg #vwImg{display:block}
+.viewer-stage.hasimg .vw-ph{display:none}
+.viewer-info{border-left:1px solid var(--line);padding:clamp(20px,3vw,30px);overflow:auto;display:flex;flex-direction:column}
+.vy-k{margin:0 0 10px;font:400 7px var(--mono);letter-spacing:.24em;color:var(--red-bright)}
+.vw-title{margin:0 0 18px;font:400 clamp(1.4rem,2vw,1.8rem)/1.2 var(--serif);color:var(--paper)}
+.viewer-info dl{margin:0 0 20px;border-top:1px solid var(--line)}
+.viewer-info dl>div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line-soft)}
+.viewer-info dt{font:400 7px var(--mono);letter-spacing:.16em;color:var(--muted2)}
+.viewer-info dd{margin:0;font:400 8px var(--mono);letter-spacing:.06em;color:var(--paper-dim);text-align:right}
+.vw-desc{margin:0 0 16px;font-size:12px;line-height:1.8;color:#a8a296}
+.vw-note{margin:0 0 22px;padding-top:14px;border-top:1px solid var(--line);font:400 8px/1.7 var(--mono);letter-spacing:.03em;color:var(--muted2)}
+.vw-nav{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:18px;border-top:1px solid var(--line)}
+.vw-nav button{background:none;border:1px solid var(--line);padding:9px 10px;font:400 7.5px var(--mono);letter-spacing:.12em;color:var(--paper-dim);cursor:pointer;transition:all .25s}
+.vw-nav button:hover{background:var(--paper);color:#080706;border-color:var(--paper)}
+.vw-nav span{font:400 7.5px var(--mono);letter-spacing:.12em;color:var(--muted2)}
+@media (max-width:800px){
+  .viewer{grid-template-rows:auto minmax(0,1fr)}
+  .viewer-main{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}
+  .viewer-stage{padding:12px}
+  .vw-ph{inset:12px}
+  #vwImg{max-height:calc(100svh - 380px)}
+  .viewer-info{border-left:0;border-top:1px solid var(--line);max-height:42svh;padding:18px}
+  .viewer-info dl{display:none}
+  .vw-note{display:none}
+  .vw-title{margin-bottom:10px}
+}
+
+</style>
+</head>
+<body>
+<noscript><style>#intro{display:none!important}html.lock,html.lock body{overflow:auto!important}.hero-title>span{opacity:1!important;transform:none!important}</style></noscript>
+<a class="skip-link" href="#home">SKIP TO CONTENT</a>
+<div class="grain" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<div id="intro" class="intro" data-step="assemble" aria-hidden="true">
+  <canvas id="introCanvas"></canvas>
+  <div class="intro-top">
+    <span><b>TCE</b> / CASE FILE 001</span>
+    <span>AN INDEPENDENT RECORD — NOT A VERDICT</span>
+    <span id="introClock">00:00:00</span>
+  </div>
+  <div class="intro-center" id="introCenter">
+    <p class="intro-kicker" id="introKicker">A PROJECT BY</p>
+    <p class="intro-names" id="introNames">9kwr <i>/</i> zrm <i>/</i> Scuffty</p>
+    <h1 class="intro-title" id="introTitle">THE CONVERGENCE<br>OF EXCELLENCE<small>A RECORD, NOT A VERDICT</small></h1>
+    <div class="intro-rule" id="introRule"></div>
+  </div>
+  <button class="intro-skip" id="skipIntro" type="button">SKIP INTRO<span>→</span></button>
+  <div class="intro-bar" aria-hidden="true"><i id="introBar"></i></div>
+</div>
+
+<template id="eagleSVG"><svg
+   xmlns:dc="http://purl.org/dc/elements/1.1/"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   version="1.1"
+   id="svg1894"
+   xml:space="preserve"
+   width="800"
+   height="800"
+   viewBox="0 0 800 800"
+   sodipodi:docname="eagle-contour-publicdomainvectors.org.svg"
+   inkscape:version="0.92.4 (5da689c313, 2019-01-14)"><metadata
+     id="metadata1900"><rdf:RDF><cc:Work
+         rdf:about=""><dc:format>image/svg+xml</dc:format><dc:type
+           rdf:resource="http://purl.org/dc/dcmitype/StillImage" /><dc:title></dc:title></cc:Work></rdf:RDF></metadata><defs
+     id="defs1898"><clipPath
+       clipPathUnits="userSpaceOnUse"
+       id="clipPath1910"><path
+         d="M 0,600 H 600 V 0 H 0 Z"
+         id="path1908"
+         inkscape:connector-curvature="0" /></clipPath></defs><sodipodi:namedview
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1"
+     objecttolerance="10"
+     gridtolerance="10"
+     guidetolerance="10"
+     inkscape:pageopacity="0"
+     inkscape:pageshadow="2"
+     inkscape:window-width="1920"
+     inkscape:window-height="1018"
+     id="namedview1896"
+     showgrid="false"
+     inkscape:zoom="0.92418819"
+     inkscape:cx="396.61017"
+     inkscape:cy="405.08475"
+     inkscape:window-x="-8"
+     inkscape:window-y="-8"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="g1902" /><g
+     id="g1902"
+     inkscape:groupmode="layer"
+     inkscape:label="eagle-contour-publicdomainvectors.org"
+     transform="matrix(1.3333333,0,0,-1.3333333,0,800)"><g
+       id="g1904"><g
+         id="g1906"
+         clip-path="url(#clipPath1910)"><path
+           d="m 327.404,335.892 c 1.414,-2.536 0.262,-4.637 0.262,-4.637 0,0 -6.74,1.071 -7.078,7.225 0,0 5.342,0.059 6.816,-2.588 m 17.301,-15.572 c -0.881,-2.024 -6.187,-7.538 -6.187,-7.538 l -1.941,4.309 c 0,0 -3.152,2.172 -7.73,2.361 -4.583,0.188 -18.546,-15.987 -18.546,-15.987 l -1.999,5.202 -9.473,-2.833 4.573,10.249 -12.344,0.182 7.175,10.618 -9.37,0.674 c 0,0 8.781,8.888 8.681,9.433 -0.099,0.544 -4.249,3.898 -4.249,3.898 8.744,4.191 36.442,9.547 41.893,-7.922 8.407,-4.367 10.397,-10.619 9.517,-12.646 m 85.261,33.897 c 2.743,-0.314 5.69,-0.402 8.777,-0.629 3.096,-0.165 6.333,-0.481 9.734,-0.527 3.389,-0.1 6.923,-0.204 10.579,-0.313 3.657,0.016 7.433,0.033 11.317,0.05 3.882,0.033 7.866,0.269 11.932,0.399 4.068,0.136 8.211,0.55 12.423,0.817 4.212,0.305 8.473,0.859 12.791,1.284 4.306,0.536 8.653,1.167 13.027,1.797 8.724,1.467 17.549,3.078 26.245,5.235 8.722,2.026 17.313,4.552 25.672,7.234 4.394,1.433 8.709,2.965 12.937,4.555 3.289,8.859 3.651,17.892 -0.192,22.589 -69.373,-54.921 -185.729,-14.455 -205.479,-23.608 9.334,-8.871 6.91,-45.337 -13.42,-46.707 -18.092,2.032 -29.826,25.052 -55.374,24.143 -29.747,-1.063 -46.987,-23.82 -63.679,-23.897 -18.533,3.484 -20.509,37.881 -11.477,46.461 -19.751,9.153 -136.107,-31.313 -205.481,23.608 -3.842,-4.697 -3.481,-13.73 -0.191,-22.589 4.229,-1.59 8.541,-3.122 12.936,-4.555 8.363,-2.682 16.95,-5.208 25.673,-7.234 8.695,-2.157 17.523,-3.768 26.245,-5.235 4.373,-0.63 8.721,-1.261 13.028,-1.797 4.316,-0.425 8.578,-0.979 12.789,-1.284 4.214,-0.267 8.356,-0.681 12.424,-0.817 4.067,-0.13 8.05,-0.366 11.931,-0.399 3.883,-0.017 7.662,-0.034 11.317,-0.05 3.657,0.109 7.189,0.213 10.581,0.313 3.4,0.046 6.639,0.362 9.732,0.527 3.088,0.227 6.034,0.315 8.778,0.629 5.494,0.571 10.311,0.937 14.247,1.468 7.882,1.043 12.385,1.639 12.385,1.639 0,0 -4.455,-0.909 -12.252,-2.498 -3.901,-0.807 -8.684,-1.506 -14.155,-2.464 -2.733,-0.507 -5.673,-0.797 -8.758,-1.243 -3.092,-0.382 -6.332,-0.927 -9.741,-1.21 -3.409,-0.339 -6.958,-0.693 -10.632,-1.057 -3.687,-0.242 -7.5,-0.491 -11.418,-0.747 -3.925,-0.239 -7.962,-0.282 -12.092,-0.437 -4.132,-0.148 -8.354,-0.023 -12.654,-0.049 -4.299,0.013 -8.664,0.271 -13.095,0.4 -4.421,0.238 -8.897,0.572 -13.411,0.908 -9.007,0.873 -18.172,1.898 -27.258,3.488 -9.113,1.46 -18.143,3.44 -26.989,5.615 -2.584,0.647 -5.14,1.336 -7.678,2.043 -3.536,-6.604 -0.766,-15.034 5.46,-20.952 3.359,-0.316 6.785,-0.68 10.299,-0.831 3.633,-0.211 7.326,-0.427 11.066,-0.646 3.753,-0.102 7.552,-0.205 11.382,-0.309 1.917,-0.047 3.842,-0.097 5.773,-0.147 1.934,-0.032 3.873,0.011 5.816,0.011 3.892,0.021 7.797,0.042 11.705,0.064 7.815,0.144 15.637,0.487 23.347,0.74 7.707,0.474 15.291,0.939 22.63,1.389 7.335,0.634 14.426,1.245 21.151,1.826 6.728,0.597 13.063,1.401 18.931,2.016 5.864,0.648 11.248,1.205 15.993,1.887 4.755,0.632 8.9,1.185 12.314,1.639 6.831,0.908 10.735,1.428 10.735,1.428 0,0 -3.849,-0.831 -10.584,-2.286 -3.37,-0.726 -7.463,-1.61 -12.156,-2.623 -4.689,-1.063 -10.015,-2.051 -15.822,-3.171 -5.813,-1.086 -12.094,-2.401 -18.779,-3.54 -6.694,-1.124 -13.753,-2.31 -21.054,-3.535 -7.341,-1.047 -14.926,-2.129 -22.633,-3.227 -7.74,-0.882 -15.605,-1.862 -23.5,-2.644 -3.955,-0.34 -7.909,-0.68 -11.85,-1.019 -1.972,-0.159 -3.938,-0.36 -5.904,-0.483 -1.969,-0.11 -3.932,-0.218 -5.887,-0.326 -3.916,-0.208 -7.8,-0.415 -11.64,-0.619 -3.853,-0.085 -7.658,-0.17 -11.401,-0.251 -1.413,-0.052 -2.814,-0.064 -4.21,-0.064 -2.916,-9.17 6.479,-18.744 13.727,-24.75 4.074,1.425 8.276,2.865 12.599,4.288 13.054,4.338 27.102,8.559 41.24,12.34 3.528,0.96 7.067,1.882 10.601,2.765 3.525,0.915 7.049,1.766 10.546,2.599 3.492,0.858 6.97,1.65 10.406,2.422 3.43,0.795 6.828,1.54 10.176,2.239 6.68,1.461 13.17,2.717 19.31,3.933 6.159,1.14 11.969,2.259 17.356,3.159 2.689,0.464 5.268,0.911 7.719,1.335 2.456,0.393 4.786,0.766 6.975,1.116 4.376,0.708 8.193,1.307 11.345,1.754 6.294,0.925 9.89,1.452 9.89,1.452 0,0 -3.536,-0.838 -9.725,-2.307 -3.096,-0.716 -6.844,-1.644 -11.135,-2.728 -2.147,-0.54 -4.429,-1.112 -6.837,-1.714 -2.399,-0.634 -4.923,-1.3 -7.555,-1.996 -5.27,-1.357 -10.943,-2.976 -16.947,-4.637 -5.987,-1.738 -12.302,-3.542 -18.787,-5.563 -3.25,-0.982 -6.544,-2.01 -9.865,-3.09 -3.328,-1.059 -6.691,-2.141 -10.063,-3.287 -3.378,-1.124 -6.779,-2.266 -10.172,-3.469 -3.403,-1.173 -6.807,-2.384 -10.195,-3.631 -13.578,-4.932 -26.977,-10.267 -39.374,-15.623 -2.808,-1.204 -5.556,-2.409 -8.253,-3.608 -0.786,-9.023 9.873,-16.069 18.714,-18.547 9.704,8.295 20.569,16.118 31.974,22.91 13.216,7.902 27.135,14.402 40.479,19.501 6.673,2.549 13.197,4.781 19.443,6.669 6.246,1.885 12.179,3.54 17.702,4.863 5.51,1.37 10.597,2.449 15.106,3.372 4.519,0.882 8.46,1.615 11.718,2.146 3.25,0.575 5.818,0.926 7.564,1.198 1.746,0.264 2.679,0.405 2.679,0.405 0,0 -0.918,-0.219 -2.635,-0.628 -1.717,-0.417 -4.242,-0.982 -7.428,-1.826 -3.194,-0.8 -7.05,-1.858 -11.456,-3.109 -4.395,-1.293 -9.338,-2.783 -14.666,-4.593 -5.341,-1.765 -11.052,-3.889 -17.026,-6.255 -5.975,-2.367 -12.176,-5.092 -18.468,-8.122 -12.584,-6.062 -25.495,-13.483 -37.478,-22.091 -9.632,-6.894 -18.637,-14.53 -26.656,-22.451 0.361,-6.312 7.406,-8.66 17.686,-9.924 1.746,2.258 3.523,4.494 5.361,6.678 5.677,6.655 11.799,12.911 18.22,18.593 6.45,5.656 13.192,10.734 19.999,15.167 6.806,4.437 13.676,8.229 20.356,11.423 6.685,3.184 13.154,5.835 19.231,7.943 6.082,2.091 11.71,3.813 16.764,5.075 1.26,0.324 2.48,0.637 3.656,0.939 1.186,0.267 2.329,0.523 3.427,0.771 2.191,0.511 4.21,0.938 6.047,1.271 3.654,0.742 6.545,1.204 8.516,1.514 1.968,0.317 3.018,0.488 3.018,0.488 0,0 -1.034,-0.248 -2.974,-0.711 -1.941,-0.455 -4.784,-1.13 -8.361,-2.137 -1.799,-0.467 -3.773,-1.039 -5.908,-1.71 -1.068,-0.324 -2.182,-0.663 -3.336,-1.015 -1.143,-0.387 -2.328,-0.786 -3.55,-1.2 -4.9,-1.618 -10.329,-3.731 -16.144,-6.229 -5.808,-2.513 -11.94,-5.577 -18.205,-9.154 -6.261,-3.588 -12.627,-7.75 -18.848,-12.5 -6.224,-4.747 -12.299,-10.08 -18.027,-15.909 -5.702,-5.857 -11.05,-12.208 -15.935,-18.88 -1.103,-1.529 -2.176,-3.076 -3.232,-4.632 2.167,-3.796 7.466,-6.088 15.42,-4.723 0.089,0.141 0.17,0.289 0.258,0.43 5.292,8.42 11.14,16.312 17.531,23.291 6.36,7 13.15,13.158 20.046,18.349 6.895,5.198 13.886,9.427 20.571,12.803 6.693,3.364 13.042,5.957 18.774,7.909 2.869,0.962 5.58,1.784 8.089,2.518 2.535,0.646 4.841,1.308 6.954,1.783 2.117,0.459 4.004,0.87 5.648,1.225 1.649,0.326 3.062,0.543 4.201,0.75 2.281,0.395 3.498,0.606 3.498,0.606 0,0 -1.202,-0.289 -3.452,-0.829 -1.123,-0.279 -2.516,-0.585 -4.134,-1.014 -1.611,-0.458 -3.462,-0.985 -5.535,-1.577 -2.067,-0.606 -4.317,-1.41 -6.78,-2.211 -2.437,-0.884 -5.062,-1.868 -7.83,-2.998 -5.526,-2.286 -11.597,-5.237 -17.913,-8.936 -6.312,-3.709 -12.828,-8.25 -19.152,-13.69 -6.33,-5.432 -12.46,-11.757 -18.11,-18.838 -5.236,-6.508 -9.95,-13.742 -14.206,-21.366 1.715,-2.862 8.158,-3.539 13.935,-1.937 4.859,8.596 10.281,16.521 16.171,23.463 6.516,7.628 13.536,14.071 20.559,19.229 7.022,5.171 14.024,9.052 20.42,11.987 1.616,0.693 3.181,1.365 4.692,2.013 1.517,0.628 3.025,1.119 4.447,1.652 2.832,1.105 5.545,1.789 7.945,2.542 4.856,1.311 8.704,2.195 11.36,2.628 1.101,0.202 1.973,0.364 2.633,0.485 l 0.035,-0.074 c -0.654,-0.159 -1.524,-0.367 -2.621,-0.632 -2.619,-0.578 -6.407,-1.672 -11.15,-3.236 -2.34,-0.88 -4.982,-1.701 -7.722,-2.95 -1.377,-0.606 -2.834,-1.17 -4.295,-1.872 -1.451,-0.719 -2.953,-1.464 -4.506,-2.234 -6.126,-3.232 -12.755,-7.405 -19.294,-12.805 -6.545,-5.383 -12.977,-11.983 -18.845,-19.672 -4.795,-6.33 -9.168,-13.406 -13.08,-21 3.01,-2.333 7.106,-2.333 13.376,-0.177 5.408,9.718 11.564,18.368 18.292,25.413 6.885,7.304 14.199,12.98 21.139,17.166 3.441,2.154 6.871,3.787 10.015,5.314 3.235,1.342 6.167,2.647 8.944,3.487 1.378,0.453 2.662,0.925 3.899,1.29 1.245,0.327 2.412,0.633 3.5,0.921 1.084,0.286 2.087,0.549 3.007,0.792 0.933,0.182 1.782,0.345 2.541,0.494 0.642,0.124 1.206,0.232 1.719,0.332 0.024,-0.043 0.049,-0.086 0.074,-0.129 -0.517,-0.128 -1.09,-0.266 -1.743,-0.425 -0.748,-0.184 -1.584,-0.389 -2.505,-0.613 -0.904,-0.285 -1.891,-0.596 -2.957,-0.932 -1.065,-0.337 -2.209,-0.697 -3.43,-1.083 -1.209,-0.418 -2.464,-0.951 -3.803,-1.462 -2.709,-0.964 -5.55,-2.397 -8.67,-3.868 -3.029,-1.655 -6.317,-3.42 -9.587,-5.691 -6.602,-4.428 -13.454,-10.302 -19.792,-17.704 -5.689,-6.559 -10.837,-14.396 -15.345,-23.111 2.403,-2.588 6.533,-1.785 9.558,0.73 5.507,10.02 11.809,18.922 18.708,26.146 6.887,7.306 14.2,12.983 21.14,17.167 3.441,2.152 7.483,3.512 10.626,5.039 2.171,0.899 5.286,1.875 7.949,2.677 -2.504,-0.951 -5.124,-2.252 -7.983,-3.599 -3.03,-1.656 -6.319,-3.42 -9.589,-5.691 -6.6,-4.428 -13.452,-10.302 -19.79,-17.704 -5.751,-6.63 -10.949,-14.572 -15.494,-23.403 3.086,-1.329 6.879,-1.329 9.959,1.467 5.448,9.836 11.66,18.587 18.456,25.703 6.886,7.304 14.199,12.98 21.14,17.166 0.086,0.052 0.172,0.098 0.257,0.153 -4.971,-3.623 -10.841,-8.633 -18.183,-17.221 -5.512,-6.445 -11.465,-16.24 -15.899,-24.717 3.163,-1.892 6.596,-0.568 10.494,2.323 4.19,7.335 8.814,14.018 13.787,19.837 -2.774,-6.063 -5.527,-14.1 -7.837,-18.336 3.882,-0.929 6.23,-0.568 11.134,3.237 0.706,1.172 1.424,2.326 2.153,3.46 -1.438,2.96 -2.493,9.321 -2.242,15.408 1.578,7.618 7.207,13.681 14.484,16.581 8.275,-13.806 16.828,-26.867 25.815,-38.957 l -5.883,-14.386 -46.554,-60.102 c 2.68,-1.978 7.182,-1.641 14.237,1.94 L 291.061,236 256.077,173.912 c 2.105,-1.893 5.906,-1.182 10.989,1.497 1.216,2.593 2.44,5.204 3.663,7.826 10.294,22.071 20.391,44.238 23.378,50.808 0.054,-0.065 0.108,-0.132 0.16,-0.196 -2.367,-6.972 -10.168,-29.904 -18.184,-52.791 -0.542,-1.547 -1.087,-3.097 -1.628,-4.64 2.243,-1.542 5.648,-1.158 10.375,1.414 0.347,1.364 0.692,2.732 1.036,4.101 4.831,19.204 9.408,38.479 11.642,47.98 0.19,-0.223 0.379,-0.449 0.568,-0.673 -1.263,-9.866 -3.771,-29.146 -6.538,-48.425 -0.101,-0.704 -0.203,-1.407 -0.305,-2.111 3.042,-2.037 6.238,-1.362 9.55,1.302 0.012,0.27 0.027,0.542 0.04,0.811 0.78,16.321 1.353,32.664 1.692,43.279 0.454,-0.513 0.903,-1.031 1.358,-1.54 0.769,-10.599 1.844,-26.141 2.731,-41.711 0.001,-0.016 0.001,-0.03 0.002,-0.045 2.955,-3.027 5.914,-3.099 8.878,-0.748 -2.168,14.902 -4.483,29.766 -6.178,40.425 0.425,0.46 0.85,0.93 1.276,1.414 2.803,-10.559 6.786,-25.741 10.61,-40.987 0.143,-0.563 0.284,-1.125 0.424,-1.687 3.876,-2.279 6.605,-2.413 8.599,-1.172 -0.072,0.217 -0.145,0.437 -0.216,0.655 -6.02,18.315 -12.194,36.575 -15.88,47.401 0.233,0.29 0.465,0.586 0.698,0.882 4.672,-10.357 12.701,-28.242 20.581,-46.215 0.535,-1.218 1.065,-2.433 1.596,-3.648 4.229,-2.571 6.593,-2.454 8.101,-1.102 -0.249,0.491 -0.495,0.985 -0.743,1.479 -10.94,21.563 -21.871,43.113 -26.866,52.957 0.118,0.156 0.235,0.317 0.353,0.473 5.784,-9.276 18.667,-29.937 31.557,-50.609 1.101,-1.78 2.205,-3.561 3.301,-5.337 3.913,-2.203 6.123,-2.186 7.448,-1.015 l -40.133,59.938 c 0.041,0.057 0.082,0.116 0.123,0.171 l 48.577,-61.276 c 7.915,-4.201 12.015,-3.834 14.917,-2.034 l -46.555,60.102 -7.204,17.618 c 8.174,12.643 16.213,26.117 23.354,36.641 8.554,-2.367 15.403,-8.962 17.172,-17.496 0.25,-6.088 -0.803,-12.447 -2.241,-15.409 0.728,-1.134 1.446,-2.288 2.151,-3.46 4.905,-3.805 7.255,-4.166 11.135,-3.237 -2.31,4.236 -5.064,12.273 -7.837,18.336 4.973,-5.82 9.597,-12.502 13.789,-19.837 3.897,-2.891 7.33,-4.215 10.492,-2.323 -4.434,8.477 -10.387,18.272 -15.899,24.717 -7.341,8.588 -13.213,13.598 -18.183,17.221 0.088,-0.055 0.172,-0.101 0.257,-0.153 6.94,-4.186 14.253,-9.862 21.141,-17.166 6.794,-7.116 13.008,-15.867 18.456,-25.703 3.08,-2.796 6.873,-2.796 9.958,-1.467 -4.544,8.831 -9.743,16.773 -15.494,23.403 -6.337,7.402 -13.19,13.276 -19.789,17.704 -3.271,2.271 -6.561,4.035 -9.59,5.691 -2.86,1.347 -5.48,2.648 -7.984,3.601 2.664,-0.804 5.779,-1.78 7.949,-2.679 3.144,-1.527 7.187,-2.887 10.626,-5.039 6.941,-4.184 14.256,-9.861 21.14,-17.167 6.898,-7.224 13.202,-16.126 18.708,-26.146 3.024,-2.515 7.156,-3.318 9.559,-0.73 -4.508,8.715 -9.656,16.552 -15.346,23.111 -6.337,7.402 -13.19,13.276 -19.79,17.704 -3.27,2.271 -6.559,4.036 -9.588,5.691 -3.119,1.471 -5.961,2.904 -8.668,3.868 -1.342,0.511 -2.595,1.044 -3.805,1.462 -1.221,0.386 -2.366,0.746 -3.431,1.083 -1.066,0.336 -2.052,0.647 -2.956,0.932 -0.922,0.224 -1.759,0.429 -2.506,0.613 -1.692,0.412 -2.921,0.712 -3.686,0.898 0.011,0.012 0.02,0.028 0.03,0.04 0.776,-0.15 2.012,-0.389 3.707,-0.716 0.76,-0.149 1.608,-0.312 2.54,-0.494 0.92,-0.243 1.924,-0.506 3.01,-0.792 1.087,-0.288 2.252,-0.594 3.498,-0.921 1.237,-0.365 2.522,-0.837 3.897,-1.29 2.781,-0.84 5.711,-2.145 8.946,-3.487 3.144,-1.527 6.574,-3.16 10.014,-5.314 6.941,-4.186 14.255,-9.862 21.141,-17.166 6.728,-7.045 12.884,-15.695 18.291,-25.413 6.271,-2.156 10.366,-2.156 13.377,0.177 -3.915,7.594 -8.287,14.67 -13.08,21 -5.868,7.689 -12.302,14.289 -18.845,19.672 -6.541,5.4 -13.168,9.573 -19.293,12.805 -1.552,0.77 -3.057,1.515 -4.508,2.234 -1.46,0.702 -2.919,1.266 -4.293,1.872 -2.742,1.249 -5.384,2.07 -7.723,2.95 -4.743,1.564 -8.531,2.658 -11.152,3.236 -0.558,0.136 -1.05,0.254 -1.496,0.361 0.048,0.038 0.097,0.08 0.145,0.117 0.425,-0.077 0.88,-0.16 1.4,-0.257 2.655,-0.433 6.503,-1.317 11.359,-2.628 2.398,-0.753 5.113,-1.437 7.944,-2.542 1.423,-0.533 2.932,-1.024 4.447,-1.652 1.51,-0.648 3.076,-1.32 4.694,-2.013 6.395,-2.935 13.397,-6.816 20.418,-11.987 7.022,-5.158 14.045,-11.601 20.56,-19.229 5.891,-6.942 11.312,-14.867 16.17,-23.463 5.778,-1.602 12.222,-0.925 13.937,1.937 -4.257,7.624 -8.971,14.858 -14.207,21.366 -5.649,7.081 -11.78,13.406 -18.109,18.838 -6.326,5.44 -12.842,9.981 -19.152,13.69 -6.318,3.699 -12.388,6.65 -17.914,8.936 -2.767,1.13 -5.393,2.114 -7.83,2.998 -2.465,0.801 -4.712,1.605 -6.779,2.211 -2.074,0.592 -3.925,1.119 -5.536,1.577 -1.619,0.429 -3.011,0.735 -4.134,1.014 -0.243,0.059 -0.467,0.112 -0.686,0.166 l 0.045,0.176 c 0.22,-0.039 0.443,-0.077 0.685,-0.119 1.14,-0.207 2.554,-0.424 4.203,-0.75 1.644,-0.355 3.534,-0.766 5.647,-1.225 2.114,-0.475 4.42,-1.137 6.956,-1.783 2.507,-0.734 5.218,-1.556 8.087,-2.518 5.732,-1.952 12.081,-4.545 18.773,-7.909 6.686,-3.376 13.677,-7.605 20.571,-12.803 6.899,-5.191 13.688,-11.349 20.048,-18.349 6.39,-6.979 12.239,-14.871 17.532,-23.291 0.088,-0.141 0.169,-0.289 0.257,-0.43 7.955,-1.365 13.253,0.927 15.421,4.723 -1.057,1.556 -2.131,3.103 -3.233,4.632 -4.887,6.672 -10.232,13.023 -15.935,18.88 -5.728,5.829 -11.805,11.162 -18.025,15.909 -6.221,4.75 -12.591,8.912 -18.849,12.5 -6.265,3.577 -12.398,6.641 -18.206,9.154 -5.815,2.498 -11.245,4.611 -16.144,6.229 -1.222,0.414 -2.405,0.813 -3.55,1.2 -1.154,0.352 -2.268,0.691 -3.337,1.015 -2.135,0.671 -4.107,1.243 -5.907,1.71 -3.578,1.007 -6.421,1.682 -8.36,2.137 -1.939,0.463 -2.975,0.711 -2.975,0.711 0,0 1.05,-0.171 3.018,-0.488 1.974,-0.31 4.863,-0.772 8.516,-1.514 1.838,-0.333 3.856,-0.76 6.047,-1.271 1.097,-0.248 2.239,-0.504 3.426,-0.771 1.177,-0.302 2.396,-0.615 3.657,-0.939 5.055,-1.262 10.683,-2.984 16.763,-5.075 6.078,-2.108 12.547,-4.759 19.231,-7.943 6.681,-3.194 13.551,-6.986 20.359,-11.423 6.806,-4.433 13.547,-9.511 19.997,-15.167 6.422,-5.682 12.544,-11.938 18.22,-18.593 1.839,-2.184 3.615,-4.42 5.36,-6.678 10.282,1.264 17.328,3.612 17.685,9.924 -8.015,7.921 -17.022,15.557 -26.655,22.451 -11.981,8.608 -24.893,16.029 -37.476,22.091 -6.293,3.03 -12.494,5.755 -18.468,8.122 -5.975,2.366 -11.686,4.49 -17.028,6.255 -5.326,1.81 -10.271,3.3 -14.666,4.593 -4.405,1.251 -8.26,2.309 -11.456,3.109 -3.184,0.844 -5.711,1.409 -7.427,1.826 -1.718,0.409 -2.633,0.628 -2.633,0.628 0,0 0.932,-0.141 2.676,-0.405 1.745,-0.272 4.317,-0.623 7.564,-1.198 3.259,-0.531 7.2,-1.264 11.718,-2.146 4.511,-0.923 9.596,-2.002 15.107,-3.372 5.522,-1.323 11.454,-2.978 17.702,-4.863 6.246,-1.888 12.771,-4.12 19.444,-6.669 13.343,-5.099 27.262,-11.599 40.478,-19.501 11.406,-6.792 22.271,-14.615 31.973,-22.91 8.843,2.478 19.502,9.524 18.715,18.547 -2.698,1.199 -5.445,2.404 -8.252,3.608 -12.398,5.356 -25.799,10.691 -39.374,15.623 -3.389,1.247 -6.794,2.458 -10.198,3.631 -3.392,1.203 -6.791,2.345 -10.169,3.469 -3.372,1.146 -6.737,2.228 -10.065,3.287 -3.32,1.08 -6.614,2.108 -9.865,3.09 -6.484,2.021 -12.8,3.825 -18.785,5.563 -6.004,1.661 -11.677,3.28 -16.949,4.637 -2.631,0.696 -5.154,1.362 -7.552,1.996 -2.409,0.602 -4.694,1.174 -6.838,1.714 -4.293,1.084 -8.04,2.012 -11.135,2.728 -6.19,1.469 -9.725,2.307 -9.725,2.307 0,0 3.593,-0.527 9.889,-1.452 3.151,-0.447 6.968,-1.046 11.343,-1.754 2.191,-0.35 4.52,-0.723 6.977,-1.116 2.452,-0.424 5.03,-0.871 7.719,-1.335 5.388,-0.9 11.197,-2.019 17.355,-3.159 6.141,-1.216 12.631,-2.472 19.311,-3.933 3.349,-0.699 6.746,-1.444 10.176,-2.239 3.437,-0.772 6.913,-1.564 10.404,-2.422 3.498,-0.833 7.023,-1.684 10.549,-2.599 3.531,-0.883 7.07,-1.805 10.6,-2.765 14.136,-3.781 28.185,-8.002 41.241,-12.34 4.321,-1.423 8.524,-2.863 12.598,-4.288 7.25,6.006 16.642,15.58 13.728,24.75 -1.396,0 -2.799,0.012 -4.209,0.064 -3.746,0.081 -7.551,0.166 -11.405,0.251 -3.838,0.204 -7.723,0.411 -11.639,0.619 -1.955,0.108 -3.917,0.216 -5.887,0.326 -1.965,0.123 -3.931,0.324 -5.904,0.483 -3.939,0.339 -7.894,0.679 -11.848,1.019 -7.896,0.782 -15.761,1.762 -23.501,2.644 -7.707,1.098 -15.291,2.18 -22.633,3.227 -7.304,1.225 -14.36,2.411 -21.055,3.535 -6.684,1.139 -12.966,2.454 -18.777,3.54 -5.807,1.12 -11.134,2.108 -15.822,3.171 -4.695,1.013 -8.787,1.897 -12.157,2.623 -6.737,1.455 -10.583,2.286 -10.583,2.286 0,0 3.904,-0.52 10.735,-1.428 3.413,-0.454 7.558,-1.007 12.312,-1.639 4.745,-0.682 10.13,-1.239 15.994,-1.887 5.868,-0.615 12.202,-1.419 18.932,-2.016 6.725,-0.581 13.816,-1.192 21.15,-1.826 7.34,-0.45 14.923,-0.915 22.63,-1.389 7.711,-0.253 15.531,-0.596 23.348,-0.74 3.905,-0.022 7.812,-0.043 11.704,-0.064 1.943,0 3.883,-0.043 5.816,-0.011 1.93,0.05 3.856,0.1 5.773,0.147 3.831,0.104 7.63,0.207 11.383,0.309 3.738,0.219 7.432,0.435 11.065,0.646 3.514,0.151 6.94,0.515 10.3,0.831 6.226,5.918 8.995,14.348 5.461,20.952 -2.541,-0.707 -5.096,-1.396 -7.68,-2.043 -8.846,-2.175 -17.878,-4.155 -26.989,-5.615 -9.088,-1.59 -18.251,-2.615 -27.257,-3.488 -4.515,-0.336 -8.991,-0.67 -13.413,-0.908 -4.431,-0.129 -8.794,-0.387 -13.093,-0.4 -4.303,0.026 -8.522,-0.099 -12.655,0.049 -4.13,0.155 -8.168,0.198 -12.091,0.437 -3.921,0.256 -7.732,0.505 -11.42,0.747 -3.673,0.364 -7.224,0.718 -10.631,1.057 -3.409,0.283 -6.65,0.828 -9.741,1.21 -3.085,0.446 -6.024,0.736 -8.759,1.243 -5.471,0.958 -10.252,1.657 -14.154,2.464 -7.797,1.589 -12.253,2.498 -12.253,2.498 0,0 4.505,-0.596 12.386,-1.639 3.935,-0.531 8.753,-0.897 14.247,-1.468"
+           style="fill:#000000;fill-opacity:1;fill-rule:nonzero;stroke:none"
+           id="path1912"
+           inkscape:connector-curvature="0" /></g></g></g></svg></template>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#home" aria-label="The Convergence of Excellence, home"><span class="mark" aria-hidden="true"></span>TCE<small>CONVERGENCE&nbsp;OF&nbsp;EXCELLENCE</small></a>
+  <nav class="navlinks" aria-label="Primary">
+    <a href="#home" class="active">HOME</a>
+    <a href="#investigation">INVESTIGATION</a>
+    <a href="#evidence">EVIDENCE</a>
+    <a href="#timeline">TIMELINE</a>
+    <a href="#credits">CREDITS</a>
+  </nav>
+  <span class="navcase">CASE FILE 001 / UNDATED</span>
+  <button class="menubtn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileMenu">MENU</button>
+</header>
+<div class="mobilemenu" id="mobileMenu" aria-hidden="true">
+  <a href="#home">HOME <span>01</span></a>
+  <a href="#investigation">INVESTIGATION <span>02</span></a>
+  <a href="#evidence">EVIDENCE <span>03</span></a>
+  <a href="#timeline">TIMELINE <span>04</span></a>
+  <a href="#credits">CREDITS <span>05</span></a>
+  <p class="mmfoot">TCE / CASE FILE 001<br>IDENTITIES WITHHELD. ALLEGATIONS ARE NOT FINDINGS.</p>
+</div>
+
+<main id="main">
+<section class="hero" id="home">
+  <div class="hero-rail" aria-hidden="true"><span>CASE FILE 001</span><i></i><span>SCROLL</span></div>
+  <div class="hero-inner">
+    <div class="hero-top">
+      <p class="eyebrow">AN INDEPENDENT READER / CASE FILE 001</p>
+      <p class="hero-stamp">COMPILED FROM SUPPLIED MATERIAL<br>NOT A FINDING OF FACT</p>
+    </div>
+    <h1 class="hero-title">
+      <span class="l1">THE TRUTH</span>
+      <span class="l2"><em>DOESN&rsquo;T STAY</em></span>
+      <span class="l3"><span class="redact">BURIED.</span></span>
+    </h1>
+    <div class="hero-foot">
+      <div class="hero-copy">
+        <p class="hero-sub">A record of an online circle that called itself <em>The Convergence of Excellence</em> &mdash; six people, forty-eight items, and the ages that were treated as a detail.</p>
+        <div class="hero-ctas">
+          <a class="btn" href="#investigation"><span>EXPLORE THE INVESTIGATION</span><i>&rarr;</i></a>
+          <a class="btn ghost" href="#evidence"><span>VIEW THE EVIDENCE</span><i>&rarr;</i></a>
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><b>06</b><span>SUBJECTS<br>IN THE FILE</span></div>
+        <div class="stat"><b>48</b><span>ITEMS<br>SUPPLIED</span></div>
+        <div class="stat"><b>00</b><span>IDENTITIES<br>PUBLISHED</span></div>
+      </div>
+    </div>
+    <div class="hero-bottom">
+      <span class="mono">TCE / CONVERGENCE OF EXCELLENCE</span>
+      <span class="mono">ALLEGATIONS &mdash; NOT CONCLUSIONS</span>
+      <span class="mono">EDITION 001 / UNDATED</span>
+    </div>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>ALLEGATIONS, NOT FINDINGS OF FACT</span><span>IDENTITIES WITHHELD</span><span>48 ITEMS LOGGED</span><span>NO INDEPENDENT FORENSIC REVIEW</span><span>RIGHT OF REPLY OPEN</span><span>AGES 12 &mdash; 24</span><span>SIX SUBJECTS</span><span>DO NOT PUBLISH NAMES</span>
+    <span>ALLEGATIONS, NOT FINDINGS OF FACT</span><span>IDENTITIES WITHHELD</span><span>48 ITEMS LOGGED</span><span>NO INDEPENDENT FORENSIC REVIEW</span><span>RIGHT OF REPLY OPEN</span><span>AGES 12 &mdash; 24</span><span>SIX SUBJECTS</span><span>DO NOT PUBLISH NAMES</span>
+  </div>
+</div>
+
+<section class="sec" id="investigation">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div>
+        <p class="sec-num">01 &mdash; THE INVESTIGATION</p>
+        <h2 class="sec-title">What was happening,<br>and who was expected<br><em>to look away.</em></h2>
+      </div>
+      <div class="sec-aside">
+        <p>READING TIME<br>11 MINUTES</p>
+        <p>STATUS<br>OPEN</p>
+        <p>SUBJECTS<br>06</p>
+      </div>
+    </div>
+
+    <div class="invest">
+      <aside class="toc" aria-label="Investigation contents">
+        <p class="toc-h">CONTENTS</p>
+        <a href="#overview" class="toc-link">01 / OVERVIEW</a>
+        <a href="#background" class="toc-link">02 / BACKGROUND</a>
+        <a href="#context" class="toc-link">03 / CONTEXT</a>
+        <a href="#allegations" class="toc-link">04 / KEY ALLEGATIONS</a>
+        <a href="#relevant" class="toc-link">05 / RELEVANT INFORMATION</a>
+        <p class="toc-note">Paragraphs marked with a status tag are not established fact. Read the legend below before continuing.</p>
+      </aside>
+
+      <article class="article">
+        <p class="lede" data-reveal>The Convergence of Excellence does not describe a building, a company, or a registered organisation. It describes a posture: a small, invitation-only social world that presented itself as a meritocracy for exceptional young people &mdash; and which, according to the people who supplied this material, became a place where age was treated as an administrative detail.</p>
+
+        <div class="disclaimer" data-reveal>
+          <h4>BEFORE YOU READ</h4>
+          <p><strong>This is not a court of law, a police report, or a verdict.</strong> Nothing on this page is a finding of fact. The word <em>documented</em> means only that an item is present in the material supplied to this project; it has not been independently authenticated. <em>Allegation</em> means a claim made by a person who supplied material or by someone quoted within it. <em>Unverified</em> means the claim could not be corroborated and is presented as unresolved.</p>
+          <p>The person at the centre of the material is referred to here as <strong>&ldquo;Z.&rdquo;</strong> The handle is withheld pending verification. Withholding a name is an editorial decision. It is not a legal protection, and it is not a finding of innocence.</p>
+        </div>
+
+        <div class="legend" data-reveal>
+          <div class="legend-row"><span class="tag doc">DOCUMENTED</span><p>Present in the supplied material. Not independently authenticated.</p></div>
+          <div class="legend-row"><span class="tag alleg">ALLEGATION</span><p>A claim made by a discloser or contained in the material. Not proven.</p></div>
+          <div class="legend-row"><span class="tag unv">UNVERIFIED</span><p>Could not be corroborated, or the record is silent. Presented as open.</p></div>
+        </div>
+
+        <section class="sub" id="overview">
+          <p class="sub-kicker">01 / OVERVIEW</p>
+          <h3>The shape of the file.</h3>
+          <p data-reveal>The file is made of forty-eight images. They were supplied by people who say they were drawn into the same orbit at different times, and who describe a similar sequence: attention first, then access, then a test of what a person would tolerate.</p>
+          <p data-reveal>The people in the material are identified only as <strong>Victim #1</strong> through <strong>Victim #6</strong>. Their ages, as recorded in the supplied material, begin at twelve and end in the mid-twenties. In four of the six accounts, the same person appears at both ends of that range. The file is not a snapshot. It is a span of years.</p>
+          <p data-reveal>The material is not a single conversation and it is not a single platform. It moves between public posts, private group chats, and direct messages. What connects the fragments is not a location but a method: the careful production of closeness, and the cost of refusing it.</p>
+          <div class="facts" data-reveal>
+            <div><span>EARLIEST AGE RECORDED</span><b>12</b></div>
+            <div><span>LATEST AGE RECORDED</span><b>24</b></div>
+            <div><span>SUBJECTS</span><b>06</b></div>
+            <div><span>ITEMS SUPPLIED</span><b>48</b></div>
+          </div>
+        </section>
+
+        <section class="sub" id="background">
+          <p class="sub-kicker">02 / BACKGROUND</p>
+          <h3>A name that did the work of a guarantee.</h3>
+          <p data-reveal><em>The Convergence of Excellence</em> is a name that behaves like a credential. It suggests a standard, a selection, a room that most people are not in. According to the people who supplied this material, that suggestion was the point: the name was used to make access feel earned, and to make doubt feel like a failure of ambition.</p>
+          <p data-reveal>There is no public record in this file of TCE as a registered body, a company, or an institution with a formal safeguarding policy. It appears instead as a network of accounts and private spaces, held together by a shared aesthetic of seriousness.</p>
+          <p data-reveal>The account at the centre is referred to in the material as <strong>&ldquo;Z.&rdquo;</strong> The handle is withheld. The file does not establish Z.&rsquo;s age, location, or legal identity, and this page does not assert them. What the material does show, according to its suppliers, is a consistent role: the person who invited, introduced, mediated, and returned.</p>
+          <p data-reveal>That role mattered more than any single message. Access to Z. was access to the group; losing it meant losing the room. Several disclosers describe staying in contact long after they wanted to leave, because leaving would have confirmed that they had never really belonged.</p>
+        </section>
+
+        <section class="sub" id="context">
+          <p class="sub-kicker">03 / CONTEXT</p>
+          <h3>Age was never a gate. It was a detail.</h3>
+          <p data-reveal>The ages in this file range from twelve to twenty-four. They were not hidden. In the supplied material they are stated, implied, or visible in the ordinary way that ages become visible online: in a bio, in a birthday post, in a sentence typed without caution.</p>
+          <p data-reveal>The youngest person in the file was twelve. The oldest was twenty-four. The same account appears at both ends. That is not a coincidence of a single conversation; it is a pattern that spans years, and it is the central fact that the material asks the reader to sit with.</p>
+          <p data-reveal>Disclosers describe a particular kind of labour. They were asked to help &mdash; to translate tone, to mediate disputes, to explain a joke, to be the reasonable one. That labour was rewarded with attention, and attention was the thing that made the room feel real.</p>
+          <blockquote class="pull" data-reveal>
+            &ldquo;Sometimes I was just trying to provide help without ever having a clue to who I was helping. That I just didn&rsquo;t know how to respond sometimes.&rdquo;
+            <cite>&mdash; A DISCLOSER, IN THE MATERIAL SUPPLIED</cite>
+          </blockquote>
+          <p data-reveal>The sentence is not an excuse and it is not a confession. It is a description of a power imbalance that was never named as one. The person helping did not know who they were helping. The person being helped had every opportunity to know.</p>
+          <p data-reveal>When boundaries appeared, the tone changed. Several accounts describe warmth turning into irritation, then into mockery, then into a kind of public punishment: being talked about, being made an example, being told that they had misunderstood. The file records the shift. It does not record an apology.</p>
+        </section>
+
+        <section class="sub" id="allegations">
+          <p class="sub-kicker">04 / KEY ALLEGATIONS</p>
+          <h3>Five claims, each with its own weight.</h3>
+          <p data-reveal>The following are the central claims made by the material and its suppliers. They are listed separately so that they can be weighed separately. None of them has been established in a court or by an independent forensic examination.</p>
+
+          <div class="alg" data-reveal>
+            <span class="n">A1</span>
+            <div>
+              <div class="alg-top"><h4>Ages were known and disregarded.</h4><span class="tag alleg">ALLEGATION</span></div>
+              <p>Supplied screenshots are said to show ages being stated in conversation and then treated as irrelevant to the contact that followed. In several accounts the age was not discovered later; it was present from the beginning.</p>
+              <p class="basis">BASIS: DISCLOSER STATEMENTS / SUPPLIED SCREENSHOTS &nbsp;&middot;&nbsp; AUTHENTICATION: NONE</p>
+            </div>
+          </div>
+          <div class="alg" data-reveal>
+            <span class="n">A2</span>
+            <div>
+              <div class="alg-top"><h4>Sexualised requests were directed at minors.</h4><span class="tag alleg">ALLEGATION</span></div>
+              <p>The material is described by its suppliers as containing requests for images and sexually explicit conversation involving people who describe themselves as under eighteen at the time. This page does not reproduce the content and does not present the claim as proven.</p>
+              <p class="basis">BASIS: DISCLOSER STATEMENTS / SUPPLIED SCREENSHOTS &nbsp;&middot;&nbsp; AUTHENTICATION: NONE</p>
+            </div>
+          </div>
+          <div class="alg" data-reveal>
+            <span class="n">A3</span>
+            <div>
+              <div class="alg-top"><h4>Contact was moved out of public view.</h4><span class="tag alleg">ALLEGATION</span></div>
+              <p>Disclosers describe being moved from public channels into private groups and direct messages, and being discouraged from comparing notes with other members. The movement is described as gradual, friendly, and difficult to refuse without appearing disloyal.</p>
+              <p class="basis">BASIS: DISCLOSER STATEMENTS &nbsp;&middot;&nbsp; AUTHENTICATION: NONE</p>
+            </div>
+          </div>
+          <div class="alg" data-reveal>
+            <span class="n">A4</span>
+            <div>
+              <div class="alg-top"><h4>Refusal was met with hostility.</h4><span class="tag alleg">ALLEGATION</span></div>
+              <p>One account describes sustained hostility after a boundary was set. Another describes being mocked after declining to share images. The file records the change in tone; it does not establish the reasons behind it.</p>
+              <p class="basis">BASIS: DISCLOSER STATEMENTS / SUPPLIED SCREENSHOTS &nbsp;&middot;&nbsp; AUTHENTICATION: NONE</p>
+            </div>
+          </div>
+          <div class="alg" data-reveal>
+            <span class="n">A5</span>
+            <div>
+              <div class="alg-top"><h4>People with authority knew, or should have.</h4><span class="tag unv">UNVERIFIED</span></div>
+              <p>It is not established who else was aware of the contact, what they were told, or what they did with it. The absence of a recorded response is not proof that no response was made, and it is not proof that anyone was complicit.</p>
+              <p class="basis">BASIS: ABSENCE OF RECORD &nbsp;&middot;&nbsp; STATUS: OPEN</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="sub" id="relevant">
+          <p class="sub-kicker">05 / RELEVANT INFORMATION</p>
+          <h3>What this file does not contain.</h3>
+          <p data-reveal><strong>No metadata.</strong> The images were supplied as reproductions. Capture times, devices, and original file hashes were not available for examination.</p>
+          <p data-reveal><strong>No third-party authentication.</strong> Nothing in the file has been verified by a platform, a forensic examiner, or a court. Where a date was not recorded, this page says so rather than guessing.</p>
+          <p data-reveal><strong>No identification of the accused.</strong> The handle is withheld pending verification. No photograph, address, employer, or family member is published here.</p>
+          <p data-reveal><strong>No identification of the disclosers.</strong> The six subjects are identified only by number. Ages are given as they appear in the material, not as they are today.</p>
+          <p data-reveal><strong>No conclusion.</strong> The file is a record of what was said and what was supplied. It is not a finding that a crime occurred, and it is not a finding that one did not.</p>
+          <div class="reply" data-reveal>
+            <p class="sub-kicker">RIGHT OF REPLY</p>
+            <p>The person referred to as Z., and anyone else named or implied in this material, retains a right of reply. A response, correction, or context note will be published here if it is provided and can be verified. The absence of a response at the time of publication is not treated as an admission.</p>
+          </div>
+          <div class="resources" data-reveal>
+            <p class="sub-kicker">IF THIS MATERIAL RAISES SOMETHING FOR YOU</p>
+            <p>You do not have to be certain to ask for help. If you are in immediate danger, contact your local emergency number. In the United States, the NCMEC CyberTipline accepts reports at <a href="https://report.cybertip.org" target="_blank" rel="noopener noreferrer">report.cybertip.org</a>; the Childhelp National Child Abuse Hotline is reachable at 1-800-422-4453. The 988 Suicide &amp; Crisis Lifeline can be reached by calling or texting 988. These services are independent of this project.</p>
+          </div>
+        </section>
+      </article>
+    </div>
+  </div>
+</section>
+<section class="sec evidence" id="evidence">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div>
+        <p class="sec-num">02 &mdash; THE EVIDENCE</p>
+        <h2 class="sec-title">Forty-eight items.<br>Six people.<br><em>No clean endings.</em></h2>
+      </div>
+      <div class="sec-aside">
+        <p>ITEMS<br>48</p>
+        <p>VIEWER<br>FULL SCREEN</p>
+        <p>STATUS<br>SUPPLIED</p>
+      </div>
+    </div>
+
+    <div class="ev-intro" data-reveal>
+      <p>Each item below stands for one image supplied to this project. Nothing has been enhanced or captioned beyond what the supplier described. Open any item for a full-screen view.</p>
+      <p class="ev-note">This edition ships with placeholders. If a file named <span class="mono">evidence/v1-01.png</span> (or <span class="mono">.jpg</span>) is present beside this page, it will replace the placeholder automatically. The placeholder always names the exact file expected.</p>
+    </div>
+
+    <div class="groups" data-reveal>
+      <div class="group"><span class="g-id">V1</span><b>19 &rarr; 23&ndash;24</b><span class="g-meta">06 ITEMS</span></div>
+      <div class="group"><span class="g-id">V2</span><b>15&ndash;16 &rarr; 22&ndash;23</b><span class="g-meta">13 ITEMS</span></div>
+      <div class="group"><span class="g-id">V3</span><b>13 &rarr; 19&ndash;20</b><span class="g-meta">12 ITEMS</span></div>
+      <div class="group"><span class="g-id">V4</span><b>12 &rarr; 19&ndash;22</b><span class="g-meta">05 ITEMS</span></div>
+      <div class="group"><span class="g-id">V5</span><b>AGE NOT RECORDED</b><span class="g-meta">08 ITEMS</span></div>
+      <div class="group"><span class="g-id">V6</span><b>AGE NEVER ASKED</b><span class="g-meta">04 ITEMS</span></div>
+    </div>
+
+    <div class="v5note" data-reveal>
+      <span class="tag unv">NOTE</span>
+      <p>Victim #5&rsquo;s material concerns sympathy-baiting and emotional manipulation rather than an age progression. The supplier&rsquo;s own caveat is reproduced with the record: <em>&ldquo;Sometimes I was just trying to provide help without ever having a clue to who I was helping. That I just didn&rsquo;t know how to respond sometimes.&rdquo;</em></p>
+    </div>
+
+    <div class="evbar" id="evBar">
+      <div class="filters" id="filters" role="tablist" aria-label="Filter evidence by subject">
+        <button class="chip on" data-filter="all" role="tab" aria-selected="true">ALL <span>48</span></button>
+        <button class="chip" data-filter="v1" role="tab" aria-selected="false">V1 <span>06</span></button>
+        <button class="chip" data-filter="v2" role="tab" aria-selected="false">V2 <span>13</span></button>
+        <button class="chip" data-filter="v3" role="tab" aria-selected="false">V3 <span>12</span></button>
+        <button class="chip" data-filter="v4" role="tab" aria-selected="false">V4 <span>05</span></button>
+        <button class="chip" data-filter="v5" role="tab" aria-selected="false">V5 <span>08</span></button>
+        <button class="chip" data-filter="v6" role="tab" aria-selected="false">V6 <span>04</span></button>
+      </div>
+      <p class="evcount" id="evCount">SHOWING 48 / 48</p>
+    </div>
+
+    <div class="evgrid" id="evGrid" aria-live="polite"></div>
+    <noscript><p class="ev-note">The evidence grid requires JavaScript. The forty-eight items are numbered EV-001 to EV-048 in the page source.</p></noscript>
+
+    <div class="evfoot" data-reveal>
+      <p><strong>Naming convention:</strong> lowercase, zero-padded, flat files at <span class="mono">evidence/v1-01.png</span> through <span class="mono">v6-04.png</span>. PNG is tried first, then JPG. A missing file is not an error; it is a placeholder.</p>
+      <p class="mono">48 FILES / 6 SUBJECTS / 0 AUTHENTICATED</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec timeline-sec" id="timeline">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div>
+        <p class="sec-num">03 &mdash; SEQUENCE</p>
+        <h2 class="sec-title">The order things<br><em>are said to have happened.</em></h2>
+      </div>
+      <div class="sec-aside">
+        <p>CHRONOLOGY<br>RECONSTRUCTED</p>
+        <p>DATES<br>NOT RECORDED</p>
+        <p>SEQUENCE<br>ONLY</p>
+      </div>
+    </div>
+    <p class="tl-intro" data-reveal>No reliable timestamps survive in the supplied material. What follows is a sequence reconstructed from the order in which events are described, not a verified chronology. Where a date is unknown, it is marked <span class="mono">N.D.</span> rather than invented. The references beside each entry point to representative items, not to a single continuous thread.</p>
+
+    <div class="timeline">
+      <div class="titem" data-reveal>
+        <div class="tmeta"><span class="tnum">01</span><span class="tdate">N.D.</span><span class="tstate">SEQUENCE ONLY</span></div>
+        <div class="tbody">
+          <h4>The room</h4>
+          <p>TCE presents itself as selective and serious. Contact begins in a public space, where the group&rsquo;s aesthetic does the work of a guarantee: it looks like a place worth being chosen by.</p>
+          <div class="trefs"><span class="ref">EV-001</span><span class="ref">EV-002</span><span class="ref">EV-003</span><span class="ref">EV-004</span><span class="ref">EV-005</span><span class="ref">EV-006</span></div>
+        </div>
+      </div>
+      <div class="titem" data-reveal>
+        <div class="tmeta"><span class="tnum">02</span><span class="tdate">N.D.</span><span class="tstate">SEQUENCE ONLY</span></div>
+        <div class="tbody">
+          <h4>The move</h4>
+          <p>The conversation moves from public channels into a private group, then into direct messages. The move is described as friendly and gradual &mdash; a promotion, not a separation.</p>
+          <div class="trefs"><span class="ref">EV-007</span><span class="ref">EV-008</span><span class="ref">EV-009</span><span class="ref">EV-010</span><span class="ref">EV-011</span><span class="ref">EV-012</span><span class="ref">EV-013</span></div>
+        </div>
+      </div>
+      <div class="titem" data-reveal>
+        <div class="tmeta"><span class="tnum">03</span><span class="tdate">N.D.</span><span class="tstate">SEQUENCE ONLY</span></div>
+        <div class="tbody">
+          <h4>The age</h4>
+          <p>Ages are stated, implied, or made visible. In the accounts where the age was stated early, contact continues. This is the point on which the rest of the file turns.</p>
+          <div class="trefs"><span class="ref">EV-014</span><span class="ref">EV-015</span><span class="ref">EV-016</span><span class="ref">EV-017</span><span class="ref">EV-018</span><span class="ref">EV-019</span><span class="ref">EV-020</span></div>
+        </div>
+      </div>
+      <div class="titem" data-reveal>
+        <div class="tmeta"><span class="tnum">04</span><span class="tdate">N.D.</span><span class="tstate">SEQUENCE ONLY</span></div>
+        <div class="tbody">
+          <h4>The request</h4>
+          <p>Attention becomes a request: for images, for private calls, for proof of loyalty. Flattery and persistence are described in the same breath. The material is said to include explicit requests; this page does not reproduce them.</p>
+          <div class="trefs"><span class="ref">EV-021</span><span class="ref">EV-022</span><span class="ref">EV-023</span><span class="ref">EV-024</span><span class="ref">EV-025</span><span class="ref">EV-026</span><span class="ref">EV-027</span><span class="ref">EV-028</span><span class="ref">EV-029</span><span class="ref">EV-030</span></div>
+        </div>
+      </div>
+      <div class="titem" data-reveal>
+        <div class="tmeta"><span class="tnum">05</span><span class="tdate">N.D.</span><span class="tstate">SEQUENCE ONLY</span></div>
+        <div class="tbody">
+          <h4>The boundary</h4>
+          <p>A limit is set. The tone changes: warmth becomes irritation, irritation becomes mockery, and mockery becomes a public lesson. Several accounts describe the same turn.</p>
+          <div class="trefs"><span class="ref">EV-031</span><span class="ref">EV-032</span><span class="ref">EV-033</span><span class="ref">EV-034</span><span class="ref">EV-035</span><span class="ref">EV-036</span><span class="ref">EV-037</span><span class="ref">EV-038</span></div>
+        </div>
+      </div>
+      <div class="titem" data-reveal>
+        <div class="tmeta"><span class="tnum">06</span><span class="tdate">N.D.</span><span class="tstate">SEQUENCE ONLY</span></div>
+        <div class="tbody">
+          <h4>The record</h4>
+          <p>The contact ends, or narrows, or continues elsewhere. What remains is the material: saved, supplied, and now reproduced here without the names that would make it a spectacle.</p>
+          <div class="trefs"><span class="ref">EV-039</span><span class="ref">EV-040</span><span class="ref">EV-041</span><span class="ref">EV-042</span><span class="ref">EV-043</span><span class="ref">EV-044</span><span class="ref">EV-045</span><span class="ref">EV-046</span><span class="ref">EV-047</span><span class="ref">EV-048</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec credits" id="credits">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <div>
+        <p class="sec-num">04 &mdash; CREDITS</p>
+        <h2 class="sec-title">A record made<br><em>by three people.</em></h2>
+      </div>
+      <div class="sec-aside">
+        <p>EDITION<br>001</p>
+        <p>STATUS<br>OPEN</p>
+      </div>
+    </div>
+
+    <div class="credit-hero" data-reveal>
+      <p class="credit-kicker">A PROJECT BY</p>
+      <p class="credit-names">9kwr<i>/</i>zrm<i>/</i>Scuffty</p>
+      <p class="credit-title">THE CONVERGENCE<br>OF EXCELLENCE</p>
+      <p class="credit-sub">AN INDEPENDENT RECORD &mdash; NOT A VERDICT</p>
+    </div>
+
+    <dl class="credit-grid" data-reveal>
+      <div><dt>RESEARCH &amp; COMPILATION</dt><dd>9kwr, zrm, Scuffty</dd></div>
+      <div><dt>EDITORIAL &amp; DESIGN</dt><dd>9kwr, zrm, Scuffty</dd></div>
+      <div><dt>INTRO SEQUENCE</dt><dd>ASCII eagle, drawn in characters</dd></div>
+      <div><dt>SOURCE MATERIAL</dt><dd>Six disclosers, identities withheld</dd></div>
+      <div><dt>TYPOGRAPHY</dt><dd>Instrument Serif / Inter Tight / JetBrains Mono</dd></div>
+      <div><dt>HOSTING</dt><dd>Static. One HTML file. GitHub Pages-ready.</dd></div>
+      <div><dt>TRACKING</dt><dd>None. No cookies, analytics, or third-party scripts.</dd></div>
+      <div><dt>EAGLE SOURCE</dt><dd>A CC0 silhouette, rendered as text. Not a depiction of any person.</dd></div>
+    </dl>
+
+    <div class="credit-end" data-reveal>
+      <p>This file is an editorial reconstruction. It does not claim to be complete, forensic, or final. It claims only to be a record of what was supplied, and a refusal to let it disappear quietly.</p>
+      <div class="credit-actions">
+        <button class="btn ghost" id="replayIntro" type="button"><span>REPLAY INTRO</span><i>&#8635;</i></button>
+        <a class="linkline" href="#home">BACK TO TOP <span>&uarr;</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <p class="foot-k">DISCLAIMER</p>
+        <p>Nothing on this page is a finding of fact. Allegations are allegations. Identities have been withheld; ages are as recorded in supplied material, not as they are today. No law-enforcement conclusion is asserted or implied.</p>
+      </div>
+      <div class="foot-col">
+        <p class="foot-k">RIGHT OF REPLY</p>
+        <p>The person referred to as Z., and anyone else named or implied, may respond. A correction or context note will be published if it can be verified. Silence is not treated as admission.</p>
+      </div>
+      <div class="foot-col">
+        <p class="foot-k">RESOURCES</p>
+        <p>In immediate danger, call local emergency services. US: NCMEC CyberTipline, <a href="https://report.cybertip.org" target="_blank" rel="noopener noreferrer">report.cybertip.org</a> &middot; <a href="tel:18004224453">Childhelp 1-800-422-4453</a> &middot; <a href="tel:988">988 Lifeline</a> (call or text 988). Outside the US, contact your national child-protection hotline.</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span class="mono">TCE / CASE FILE 001 / EDITION 001</span>
+      <span class="mono">9KWR &middot; ZRM &middot; SCUFFTY</span>
+      <span class="mono">NO TRACKERS. NO COOKIES. NO NAMES.</span>
+    </div>
+    <div class="foot-mark" aria-hidden="true">TCE</div>
+  </div>
+</footer>
+</main><div class="viewer" id="viewer" role="dialog" aria-modal="true" aria-labelledby="vwTitle" aria-hidden="true">
+  <div class="viewer-top">
+    <span class="vw-id" id="vwId">EV-001</span>
+    <span class="vw-group" id="vwGroup">VICTIM #1</span>
+    <span class="tag unv vw-status" id="vwStatus">UNVERIFIED</span>
+    <button class="vw-close" id="vwClose" type="button">CLOSE &nbsp;&#10005;</button>
+  </div>
+  <div class="viewer-main">
+    <div class="viewer-stage" id="vwStage">
+      <div class="vw-ph">
+        <span class="vw-ph-tag">PLACEHOLDER</span>
+        <span class="vw-ph-num" id="vwNum">01</span>
+        <span class="vw-ph-file" id="vwFile">evidence/v1-01.png</span>
+        <p>Add this file beside <span class="mono">index.html</span> to display the item. PNG is tried first, then JPG.</p>
+      </div>
+      <img id="vwImg" alt="">
+    </div>
+    <aside class="viewer-info">
+      <p class="vy-k">ITEM RECORD</p>
+      <h3 class="vw-title" id="vwTitle">VICTIM #1 / ITEM 01</h3>
+      <dl>
+        <div><dt>EVIDENCE ID</dt><dd id="vwId2">EV-001</dd></div>
+        <div><dt>SUBJECT</dt><dd id="vwSub">V1</dd></div>
+        <div><dt>DATE RECORDED</dt><dd>N.D.</dd></div>
+        <div><dt>STATUS</dt><dd>UNVERIFIED</dd></div>
+        <div><dt>FILE</dt><dd id="vwFile2">evidence/v1-01.png</dd></div>
+      </dl>
+      <p class="vw-desc" id="vwDesc">Supplied image. Not independently authenticated.</p>
+      <p class="vw-note">Supplied as a reproduction. No metadata, capture time, or original hash was available. Nothing here has been independently authenticated.</p>
+      <div class="vw-nav">
+        <button id="vwPrev" type="button">&larr; PREV</button>
+        <span id="vwCount">01 / 48</span>
+        <button id="vwNext" type="button">NEXT &rarr;</button>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var $=function(s,el){return (el||document).querySelector(s);};
+  var $$=function(s,el){return Array.prototype.slice.call((el||document).querySelectorAll(s));};
+  var clamp=function(v,a,b){return Math.max(a,Math.min(b,v));};
+
+  /* ---------- nav, progress, mobile ---------- */
+  var nav=$('#nav'), progress=$('#progress');
+  var menuBtn=$('#menuBtn'), mobileMenu=$('#mobileMenu');
+  function onScroll(){
+    var y=window.scrollY||window.pageYOffset;
+    if(nav) nav.classList.toggle('scrolled',y>36);
+    if(progress){
+      var max=document.documentElement.scrollHeight-window.innerHeight;
+      progress.style.width=(max>0?clamp(y/max,0,1)*100:0)+'%';
+    }
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  onScroll();
+
+  function setMenu(open){
+    if(!mobileMenu) return;
+    mobileMenu.classList.toggle('open',open);
+    mobileMenu.setAttribute('aria-hidden',open?'false':'true');
+    menuBtn.setAttribute('aria-expanded',open?'true':'false');
+    menuBtn.textContent=open?'CLOSE':'MENU';
+    document.body.classList.toggle('menuopen',open);
+  }
+  if(menuBtn){
+    menuBtn.addEventListener('click',function(){setMenu(!mobileMenu.classList.contains('open'));});
+    $$('a',mobileMenu).forEach(function(a){a.addEventListener('click',function(){setMenu(false);});});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&mobileMenu.classList.contains('open'))setMenu(false);});
+  }
+
+  /* ---------- active nav ---------- */
+  var navMap={home:'#home',investigation:'#investigation',evidence:'#evidence',timeline:'#timeline',credits:'#credits'};
+  var navLinks=$$('.navlinks a');
+  var sectionEls=Object.keys(navMap).map(function(k){return document.getElementById(k);}).filter(Boolean);
+  if('IntersectionObserver' in window){
+    var navObs=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(!en.isIntersecting) return;
+        navLinks.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+en.target.id);});
+      });
+    },{rootMargin:'-30% 0px -55% 0px',threshold:0});
+    sectionEls.forEach(function(s){navObs.observe(s);});
+  }
+
+  /* ---------- reveals ---------- */
+  var revealEls=$$('[data-reveal]');
+  if('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var rObs=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){en.target.classList.add('in');rObs.unobserve(en.target);}
+      });
+    },{rootMargin:'0px 0px -8% 0px',threshold:0.12});
+    revealEls.forEach(function(el){rObs.observe(el);});
+  } else {
+    revealEls.forEach(function(el){el.classList.add('in');});
+  }
+
+  /* ---------- evidence data ---------- */
+  var GROUPS=[
+    {id:'v1',label:'V1',name:'VICTIM #1',age:'19 \u2192 23\u201324',count:6,ctx:'Age at first contact 19; later material 23\u201324.'},
+    {id:'v2',label:'V2',name:'VICTIM #2',age:'15\u201316 \u2192 22\u201323',count:13,ctx:'Age at first contact 15\u201316; later material 22\u201323.'},
+    {id:'v3',label:'V3',name:'VICTIM #3',age:'13 \u2192 19\u201320',count:12,ctx:'Age at first contact 13; later material 19\u201320.'},
+    {id:'v4',label:'V4',name:'VICTIM #4',age:'12 \u2192 19\u201322',count:5,ctx:'Age at first contact 12; later material 19\u201322.'},
+    {id:'v5',label:'V5',name:'VICTIM #5',age:'AGE NOT RECORDED',count:8,ctx:'Sympathy-baiting and emotional manipulation. Age not recorded in the supplied material.'},
+    {id:'v6',label:'V6',name:'VICTIM #6',age:'AGE NEVER ASKED',count:4,ctx:'Hostility following a boundary. Age was never asked.'}
+  ];
+  var items=[],n=0;
+  GROUPS.forEach(function(g){
+    for(var i=1;i<=g.count;i++){
+      n++;
+      var seq=String(i); if(seq.length<2) seq='0'+seq;
+      items.push({
+        i:n-1,id:'EV-'+String(n).padStart(3,'0'),num:n,group:g,seq:i,
+        file:'evidence/'+g.id+'-'+seq+'.png',
+        title:g.name+' / ITEM '+seq
+      });
+    }
+  });
+
+  var grid=$('#evGrid'), evCount=$('#evCount'), filters=$('#filters');
+  var cardEls=[];
+  function makeCard(it){
+    var b=document.createElement('button');
+    b.type='button';
+    b.className='card';
+    b.setAttribute('data-i',String(it.i));
+    b.setAttribute('aria-label','Open evidence item '+it.id+', '+it.group.name+' item '+it.seq);
+    var seq=String(it.seq); if(seq.length<2) seq='0'+seq;
+    b.innerHTML='<div class="card-media"><span class="ph-tag">PLACEHOLDER</span><span class="ph-dot"></span><span class="ph-num">'+seq+'</span><span class="ph-await">AWAITING FILE</span><span class="ph-file">'+it.file+'</span><img alt="Evidence item '+it.id+', '+it.group.name+', supplied image" loading="lazy"></div>'+
+      '<div class="card-body"><div class="card-row"><span class="card-id">'+it.id+'</span><span class="tag unv">UNVERIFIED</span></div><h3 class="card-title">'+it.title+'</h3><div class="card-meta"><span>N.D.</span><span>SUPPLIED IMAGE</span></div></div>';
+    b.style.animationDelay=(Math.min(it.i,14)*30)+'ms';
+    return b;
+  }
+  if(grid){
+    var frag=document.createDocumentFragment();
+    items.forEach(function(it){
+      var c=makeCard(it);
+      cardEls.push(c);
+      frag.appendChild(c);
+    });
+    grid.appendChild(frag);
+  }
+
+  /* lazy-load evidence images: png, then jpg, then placeholder */
+  function tryImage(img,it){
+    if(!img||img.dataset.tried) return;
+    img.dataset.tried='1';
+    var base=it.file, jpg=base.replace(/\.png$/,'.jpg'), stage=0;
+    img.onload=function(){img.parentElement.classList.add('hasimg');};
+    img.onerror=function(){
+      if(stage===0){stage=1;img.src=jpg;}
+      else {img.onerror=null;img.removeAttribute('src');}
+    };
+    img.src=base;
+  }
+  if('IntersectionObserver' in window && grid){
+    var iObs=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(!en.isIntersecting) return;
+        var card=en.target;
+        tryImage($('img',card),items[parseInt(card.getAttribute('data-i'),10)]);
+        iObs.unobserve(card);
+      });
+    },{rootMargin:'500px 0px'});
+    cardEls.forEach(function(c){iObs.observe(c);});
+  } else {
+    cardEls.forEach(function(c){tryImage($('img',c),items[parseInt(c.getAttribute('data-i'),10)]);});
+  }
+
+  /* ---------- filters ---------- */
+  var filter='all';
+  function applyFilter(f){
+    filter=f;
+    var shown=0;
+    if(filters) $$('.chip',filters).forEach(function(ch){
+      var on=ch.getAttribute('data-filter')===f;
+      ch.classList.toggle('on',on);
+      ch.setAttribute('aria-selected',on?'true':'false');
+    });
+    cardEls.forEach(function(c){
+      var it=items[parseInt(c.getAttribute('data-i'),10)];
+      var show=(f==='all'||it.group.id===f);
+      c.hidden=!show;
+      if(show) shown++;
+    });
+    if(evCount) evCount.textContent='SHOWING '+shown+' / 48';
+  }
+  if(filters) filters.addEventListener('click',function(e){
+    var b=e.target.closest('.chip'); if(!b) return;
+    applyFilter(b.getAttribute('data-filter'));
+  });
+
+  /* ---------- viewer ---------- */
+  var viewer=$('#viewer'), stage=$('#vwStage'), vwImg=$('#vwImg');
+  var vwId=$('#vwId'), vwGroup=$('#vwGroup'), vwStatus=$('#vwStatus');
+  var vwNum=$('#vwNum'), vwFile=$('#vwFile'), vwTitle=$('#vwTitle');
+  var vwId2=$('#vwId2'), vwSub=$('#vwSub'), vwFile2=$('#vwFile2'), vwDesc=$('#vwDesc'), vwCount=$('#vwCount');
+  var vwIndex=0, lastFocus=null, vwOpen=false;
+
+  function pad2(x){x=String(x);return x.length<2?'0'+x:x;}
+
+  function populate(){
+    var it=items[vwIndex];
+    var seq=pad2(it.seq);
+    stage.classList.remove('hasimg');
+    vwImg.onload=null; vwImg.onerror=null; vwImg.removeAttribute('src');
+    vwImg.alt='Evidence item '+it.id+', '+it.group.name+', supplied image';
+    vwId.textContent=it.id; vwGroup.textContent=it.group.name;
+    vwNum.textContent=seq; vwFile.textContent=it.file;
+    vwTitle.textContent=it.title;
+    vwId2.textContent=it.id; vwSub.textContent=it.group.label;
+    vwFile2.textContent=it.file;
+    vwDesc.textContent=it.group.ctx+' Item '+it.seq+' of '+it.group.count+'.';
+    vwCount.textContent=seq+' / '+it.group.count;
+    var count=String(vwIndex+1); if(count.length<2)count='0'+count;
+    vwCount.textContent=count+' / 48';
+    var base=it.file, jpg=base.replace(/\.png$/,'.jpg'), step=0;
+    vwImg.onload=function(){stage.classList.add('hasimg');};
+    vwImg.onerror=function(){
+      if(step===0){step=1;vwImg.src=jpg;}
+      else{vwImg.onerror=null;vwImg.removeAttribute('src');stage.classList.remove('hasimg');}
+    };
+    vwImg.src=base;
+  }
+  function openViewer(i){
+    if(!viewer) return;
+    vwIndex=(i+items.length)%items.length;
+    lastFocus=document.activeElement;
+    populate();
+    viewer.classList.add('open');
+    viewer.setAttribute('aria-hidden','false');
+    vwOpen=true;
+    document.body.classList.add('vwlock');
+    setTimeout(function(){var b=$('#vwClose');if(b)b.focus();},30);
+  }
+  function closeViewer(){
+    if(!viewer) return;
+    viewer.classList.remove('open');
+    viewer.setAttribute('aria-hidden','true');
+    vwOpen=false;
+    document.body.classList.remove('vwlock');
+    if(lastFocus&&lastFocus.focus) lastFocus.focus();
+  }
+  function stepViewer(d){ vwIndex=(vwIndex+d+items.length)%items.length; populate(); }
+  if(grid) grid.addEventListener('click',function(e){
+    var card=e.target.closest('.card'); if(!card) return;
+    openViewer(parseInt(card.getAttribute('data-i'),10));
+  });
+  if($('#vwClose')) $('#vwClose').addEventListener('click',closeViewer);
+  if($('#vwPrev')) $('#vwPrev').addEventListener('click',function(){stepViewer(-1);});
+  if($('#vwNext')) $('#vwNext').addEventListener('click',function(){stepViewer(1);});
+  if(viewer){
+    viewer.addEventListener('click',function(e){
+      if(e.target===viewer) closeViewer();
+    });
+  }
+  document.addEventListener('keydown',function(e){
+    if(!vwOpen) return;
+    if(e.key==='Escape'){e.preventDefault();closeViewer();}
+    else if(e.key==='ArrowLeft'){e.preventDefault();stepViewer(-1);}
+    else if(e.key==='ArrowRight'){e.preventDefault();stepViewer(1);}
+    else if(e.key==='Tab'){
+      var f=$$('button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])',viewer).filter(function(el){return el.offsetParent!==null;});
+      if(!f.length) return;
+      var first=f[0],last=f[f.length-1];
+      if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+      else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+    }
+  });
+
+  /* ref elements open the viewer */
+  $$('.ref').forEach(function(el){
+    el.tabIndex=0;
+    el.setAttribute('role','button');
+    el.title='Open '+el.textContent.trim();
+    function go(){
+      var id=el.textContent.trim(), k=-1;
+      for(var j=0;j<items.length;j++){ if(items[j].id===id){k=j;break;} }
+      if(k>=0) openViewer(k);
+    }
+    el.addEventListener('click',go);
+    el.addEventListener('keydown',function(e){
+      if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}
+    });
+  });
+
+  /* ---------- replay ---------- */
+  var replay=$('#replayIntro');
+  if(replay) replay.addEventListener('click',function(){
+    try{sessionStorage.removeItem('tce_seen');}catch(e){}
+    var u=location.pathname+'?intro=1#home';
+    location.href=u;
+  });
+
+  /* ---------- intro engine ---------- */
+  var introEl=$('#intro');
+  var readyDone=false;
+  function siteReady(){
+    if(readyDone) return;
+    readyDone=true;
+    document.documentElement.classList.add('site-ready');
+    document.body.classList.add('site-ready');
+    document.documentElement.classList.remove('lock');
+  }
+  if(!introEl){ siteReady(); return; }
+  if(document.documentElement.classList.contains('seen')){
+    siteReady();
+    return;
+  }
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    /* static composition, brief */
+    siteReady();
+    setTimeout(function(){
+      introEl.classList.add('hide');
+      try{sessionStorage.setItem('tce_seen','1');}catch(e){}
+      setTimeout(function(){introEl.style.display='none';introEl.setAttribute('aria-hidden','true');},1200);
+    },2600);
+    return;
+  }
+
+  var cv=$('#introCanvas'), ctx=cv.getContext('2d');
+  var skipBtn=$('#skipIntro'), center=$('#introCenter'), titleEl=$('#introTitle'), ruleEl=$('#introRule');
+  var barEl=$('#introBar'), clockEl=$('#introClock');
+  var DPR=Math.min(window.devicePixelRatio||1,2);
+  var W=0,H=0,FS=9,CH=9.9,CW=5.4,cols=0,rows=0;
+  var MONO='"JetBrains Mono", ui-monospace, "Cascadia Mono", Consolas, monospace';
+  var RAMP=' .,:;+*oO#%@', EDGE=['-','/','|','\\'];
+  var alphaData=null, AW=0, AH=0, bbox=null;
+  var birdBox={x:0,y:0,w:0,h:0};
+  var cells0=[], cellsPrev=[], cellsNext=[], sprites=[], spriteInfo=null;
+  var revealOrder=[], revealed=0, pending=[];
+  var started=0, raf=0, done=false, inSprite=false, flying=false, spawned=0;
+  var particles=[], lastFrame=0;
+  var flightStart=4900, flightEnd=7400, T_TOTAL=9400;
+  var DEBUG_T=0;
+  try{DEBUG_T=parseInt(window.__DEBUG_T,10)||0;}catch(e){}
+
+  function sizeCanvas(){
+    W=window.innerWidth; H=window.innerHeight;
+    cv.width=Math.round(W*DPR); cv.height=Math.round(H*DPR);
+    cv.style.width=W+'px'; cv.style.height=H+'px';
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+    var t=document.createElement('canvas').getContext('2d');
+    t.font='500 '+FS+'px '+MONO;
+    CW=t.measureText('M').width; CH=FS*1.13;
+    cols=Math.ceil(W/CW); rows=Math.ceil(H/CH);
+  }
+
+  function hash(x){
+    var s=Math.sin(x*12.9898)*43758.5453;
+    return s-Math.floor(s);
+  }
+
+  function alphaAt(nx,ny){
+    if(!alphaData||nx<0||ny<0||nx>1||ny>1) return 0;
+    var fx=nx*(AW-1), fy=ny*(AH-1);
+    var x0=Math.floor(fx), y0=Math.floor(fy);
+    var x1=Math.min(AW-1,x0+1), y1=Math.min(AH-1,y0+1);
+    var tx=fx-x0, ty=fy-y0;
+    var a=alphaData[(y0*AW+x0)*4+3], b=alphaData[(y0*AW+x1)*4+3];
+    var c=alphaData[(y1*AW+x0)*4+3], d=alphaData[(y1*AW+x1)*4+3];
+    var top=a+(b-a)*tx, bot=c+(d-c)*tx;
+    return (top+(bot-top)*ty)/255;
+  }
+
+  function rasterize(img){
+    AW=1000; AH=1000;
+    var c=document.createElement('canvas'); c.width=AW; c.height=AH;
+    var g=c.getContext('2d');
+    var iw=img.naturalWidth||img.width||800, ih=img.naturalHeight||img.height||800;
+    var s=Math.min(AW/iw,AH/ih);
+    var dw=iw*s, dh=ih*s;
+    g.drawImage(img,(AW-dw)/2,(AH-dh)/2,dw,dh);
+    var data=g.getImageData(0,0,AW,AH).data;
+    alphaData=data;
+    var rowCount=new Int32Array(AH), colCount=new Int32Array(AW);
+    for(var y=0;y<AH;y++){
+      var row=y*AW*4+3;
+      for(var x=0;x<AW;x++){
+        if(data[row+x*4]>14){rowCount[y]++;colCount[x]++;}
+      }
+    }
+    var MINROW=6, MINCOL=6, i;
+    var x0=0,y0=0,x1=AW-1,y1=AH-1;
+    for(i=0;i<AH;i++){if(rowCount[i]>=MINROW){y0=i;break;}}
+    for(i=AH-1;i>=0;i--){if(rowCount[i]>=MINROW){y1=i;break;}}
+    for(i=0;i<AW;i++){if(colCount[i]>=MINCOL){x0=i;break;}}
+    for(i=AW-1;i>=0;i--){if(colCount[i]>=MINCOL){x1=i;break;}}
+    if(x1<=x0||y1<=y0){bbox={x0:0.15,y0:0.15,x1:0.85,y1:0.85};return;}
+    bbox={x0:x0/AW,y0:y0/AH,x1:(x1+1)/AW,y1:(y1+1)/AH};
+  }
+
+  function drawCell(c){
+    ctx.globalAlpha=c.a;
+    ctx.fillStyle=c.col;
+    ctx.fillText(c.ch,c.px,c.py);
+  }
+
+  function sampleBird(px,py,phase){
+    var nx=(px-birdBox.x)/birdBox.w, ny=(py-birdBox.y)/birdBox.h;
+    if(nx<0||nx>1||ny<0||ny>1) return 0;
+    var side=nx<0.5?-1:1;
+    var edge=Math.min(nx,1-nx);
+    var w=clamp((0.62-ny)/0.40,0,1)*clamp(edge/0.16,0,1);
+    var a=-side*phase*0.13*w;
+    var dx=nx-0.5, dy=ny-0.55;
+    var ca=Math.cos(a), sa=Math.sin(a);
+    var wx=0.5+dx*ca-dy*sa, wy=0.55+dx*sa+dy*ca;
+    var rx=bbox.x0+wx*(bbox.x1-bbox.x0);
+    var ry=bbox.y0+wy*(bbox.y1-bbox.y0);
+    return alphaAt(rx,ry);
+  }
+
+  function buildCells(phase){
+    var out=[];
+    var off=phase*17.3;
+    for(var r=0;r<rows;r++){
+      for(var c=0;c<cols;c++){
+        var px=c*CW, py=r*CH;
+        var cxp=px+CW*0.5, cyp=py+CH*0.5;
+        var a=sampleBird(cxp,cyp,phase);
+        if(a<0.10) continue;
+        var aL=sampleBird(cxp-CW,cyp,phase), aR=sampleBird(cxp+CW,cyp,phase);
+        var aU=sampleBird(cxp,cyp-CH,phase), aD=sampleBird(cxp,cyp+CH,phase);
+        var gx=aR-aL, gy=aD-aU;
+        var e=Math.sqrt(gx*gx+gy*gy);
+        var rnd=hash(c*7919+r*104729+Math.round(off*97));
+        var ch,col,al;
+        if(e>0.12){
+          var ang=Math.atan2(gy,gx)+Math.PI/2;
+          ang=((ang%(Math.PI))+(Math.PI))%(Math.PI);
+          var idx=Math.round(ang/(Math.PI/4))%4;
+          ch=EDGE[idx];
+          if(rnd<0.10) ch=(a>0.55?'#':'@');
+          col=rnd<0.10?'#f6f2e8':'#cfcabf'; al=0.88;
+        } else if(a>0.26){
+          if(rnd>0.97) continue;
+          ch=rnd<0.42?'+':(rnd<0.78?':':'*');
+          col=rnd<0.45?'#a8a398':'#8a857b';
+          al=0.46+rnd*0.18;
+        } else {
+          if(rnd>0.45) continue;
+          ch='.'; col='#6f6a61'; al=0.32;
+        }
+        if(rnd<0.0022){col='#9c2a2a';al=0.85;}
+        out.push({c:c,r:r,px:px,py:py+CH*0.5,ch:ch,col:col,a:al});
+      }
+    }
+    return out;
+  }
+
+  function makeSprite(cells){
+    var minX=1e9,minY=1e9,maxX=-1,maxY=-1;
+    for(var i=0;i<cells.length;i++){
+      var c=cells[i];
+      if(c.px<minX)minX=c.px; if(c.px>maxX)maxX=c.px;
+      if(c.py<minY)minY=c.py; if(c.py>maxY)maxY=c.py;
+    }
+    if(maxX<0) return null;
+    var pad=3;
+    minX=Math.max(0,minX-pad); minY=Math.max(0,minY-pad);
+    maxX=Math.min(W,maxX+pad*3); maxY=Math.min(H,maxY+pad);
+    var sw=maxX-minX, sh=maxY-minY;
+    var sc=document.createElement('canvas');
+    var sd=Math.min(DPR,1.75);
+    sc.width=Math.ceil(sw*sd); sc.height=Math.ceil(sh*sd);
+    var g=sc.getContext('2d'); g.scale(sd,sd);
+    g.font='500 '+FS+'px '+MONO; g.textBaseline='middle'; g.textAlign='left';
+    for(var j=0;j<cells.length;j++){
+      var cc=cells[j];
+      g.globalAlpha=cc.a; g.fillStyle=cc.col;
+      g.fillText(cc.ch,cc.px-minX,cc.py-minY);
+    }
+    return {canvas:sc,x:minX,y:minY,w:sw,h:sh};
+  }
+
+  function drawSprite(s,ox,oy,alpha){
+    if(!s) return;
+    ctx.globalAlpha=alpha;
+    ctx.drawImage(s.canvas,s.x+ox,s.y+oy,s.w,s.h);
+  }
+
+  function buildBird(img){
+    rasterize(img);
+    var ar=(bbox.x1-bbox.x0)/(bbox.y1-bbox.y0);
+    var maxW=W*0.98, maxH=H*0.72;
+    var bw=Math.min(maxW,maxH*ar), bh=bw/ar;
+    if(bh>maxH){bh=maxH;bw=bh*ar;}
+    var bx=(W-bw)/2;
+    var by=Math.max(52,H*0.43-bh/2);
+    birdBox={x:bx,y:by,w:bw,h:bh};
+    cells0=buildCells(0);
+    cellsPrev=buildCells(-1);
+    cellsNext=buildCells(1);
+    sprites=[makeSprite(cellsPrev),makeSprite(cells0),makeSprite(cellsNext)];
+    spriteInfo={x:birdBox.x,y:birdBox.y,w:birdBox.w,h:birdBox.h};
+    revealOrder=cells0.map(function(c){return {c:c,t:hash(c.c*31+c.r*977)};});
+    revealOrder.sort(function(a,b){return a.t-b.t;});
+    var g=document.createElement('canvas').getContext('2d');
+    g.font='500 '+FS+'px '+MONO;
+    start();
+  }
+
+  function start(){
+    started=DEBUG_T?performance.now()-Math.max(0,DEBUG_T-16):performance.now();
+    lastFrame=started;
+    if(clockEl) clockEl.textContent='00:00:00';
+    raf=requestAnimationFrame(loop);
+  }
+
+  function drawReveal(now,progress){
+    var target=Math.floor(progress*revealOrder.length);
+    while(revealed<target){
+      pending.push({c:revealOrder[revealed].c,born:now,stage:0});
+      revealed++;
+    }
+    for(var i=pending.length-1;i>=0;i--){
+      var p=pending[i];
+      if(p.stage===0){
+        ctx.globalAlpha=0.38;
+        ctx.fillStyle='#8a857b';
+        ctx.fillText(RAMP[(hash(p.c.c*13+p.c.r*7+i+Math.floor(now/40))*(RAMP.length-1))|0],p.c.px,p.c.py);
+        if(now-p.born>95){
+          ctx.clearRect(p.c.px-1,p.c.py-CH*0.6,CW+2,CH*1.2);
+          ctx.globalAlpha=p.c.a; ctx.fillStyle=p.c.col;
+          ctx.fillText(p.c.ch,p.c.px,p.c.py);
+          pending.splice(i,1);
+        }
+      }
+    }
+  }
+
+  function loop(now){
+    if(done) return;
+    var T=now-started;
+    if(T<0) T=0;
+    if(clockEl){
+      var s=Math.floor(T/1000);
+      clockEl.textContent='00:00:'+(s<10?'0':'')+s;
+    }
+    if(barEl) barEl.style.width=Math.min(100,(T/T_TOTAL)*100)+'%';
+
+    if(T<380){
+      ctx.clearRect(0,0,W,H);
+    } else if(T<2350){
+      if(!inSprite) drawReveal(now,clamp((T-380)/1800,0,1));
+    } else {
+      if(!inSprite){
+        ctx.clearRect(0,0,W,H);
+        inSprite=true;
+      }
+      ctx.clearRect(0,0,W,H);
+      var phase=T<flightStart?Math.floor(T/250)%3:(Math.floor(T/230)%3);
+      var sp=sprites[phase];
+      var ox=0, oy=0;
+      if(T<flightStart){
+        oy=Math.sin(T*0.0022)*3;
+      } else {
+        var p=clamp((T-flightStart)/(flightEnd-flightStart),0,1);
+        var e=p<0.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
+        ox=e*W*1.04;
+        oy=-e*H*0.07+Math.sin(T*0.004)*2;
+        if(sp&&p>0.05&&p<0.96) spawnParticles(now,sp,ox,oy);
+      }
+      if(sp){
+        drawSprite(sp,ox,oy,0.96);
+      }
+      drawParticles(now);
+      if(T>=5600 && !flying){flying=true;center.classList.add('on');}
+      if(T>=7000 && !center.classList.contains('show-title')){
+        center.classList.add('show-title');
+        if(titleEl) titleEl.style.opacity='1';
+        if(ruleEl) ruleEl.style.opacity='1';
+      }
+      if(T>=8500 && !introEl.classList.contains('hide')){
+        introEl.classList.add('hide');
+        siteReady();
+        try{sessionStorage.setItem('tce_seen','1');}catch(e){}
+      }
+      if(T>=T_TOTAL){ finish(); return; }
+    }
+    if(DEBUG_T && T>=DEBUG_T){done=true;return;}
+    raf=requestAnimationFrame(loop);
+  }
+
+  function spawnParticles(now,sp,ox,oy){
+    if(particles.length>160) return;
+    for(var i=0;i<2;i++){
+      var px=sp.x+ox+sp.w*(0.04+Math.random()*0.34);
+      var py=sp.y+oy+sp.h*(0.30+Math.random()*0.62);
+      particles.push({x:px,y:py,vx:-(2.2+Math.random()*4.2),vy:(Math.random()-0.5)*1.6,life:900+Math.random()*1000,born:now,ch:'-/|\\+'[(Math.random()*5)|0]});
+    }
+  }
+
+  function drawParticles(now){
+    for(var i=particles.length-1;i>=0;i--){
+      var p=particles[i], age=now-p.born;
+      if(age>p.life){particles.splice(i,1);continue;}
+      var k=1-age/p.life;
+      p.x+=p.vx*0.85; p.y+=p.vy*0.85;
+      ctx.globalAlpha=0.72*k;
+      ctx.fillStyle=k>0.55?'#d6d1c5':'#9a958a';
+      ctx.fillText(p.ch,p.x,p.y);
+    }
+  }
+
+  function finish(){
+    if(done) return;
+    done=true;
+    cancelAnimationFrame(raf);
+    introEl.classList.add('hide');
+    siteReady();
+    try{sessionStorage.setItem('tce_seen','1');}catch(e){}
+    setTimeout(function(){
+      introEl.style.display='none';
+      introEl.setAttribute('aria-hidden','true');
+    },1200);
+  }
+
+  if(skipBtn) skipBtn.addEventListener('click',finish);
+
+  /* first paint */
+  sizeCanvas();
+  ctx.fillStyle='#050403';
+  ctx.fillRect(0,0,W,H);
+  ctx.font='500 '+FS+'px '+MONO;
+  ctx.textBaseline='middle';
+
+  var tpl=document.getElementById('eagleSVG');
+  var svg=tpl?tpl.innerHTML.trim():'';
+  var img=new Image();
+  var loaded=false;
+  img.onload=function(){
+    loaded=true;
+    try{buildBird(img);}catch(err){loaded=false;img.onerror();}
+  };
+  img.onerror=function(){
+    if(!loaded){
+      /* text-only fallback */
+      sizeCanvas();
+      started=performance.now()-2350;
+      raf=requestAnimationFrame(loop);
+    }
+  };
+  if(svg){
+    img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+  } else {
+    img.onerror();
+  }
+  setTimeout(function(){
+    if(!loaded && !started){ img.onerror(); }
+  },2600);
+})();
+</script>
+</body>
+</html>
